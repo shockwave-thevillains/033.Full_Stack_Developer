@@ -47,7 +47,7 @@ const PERIKSA = {
   warung: 'Koki membaca nota sebelum memasak. Nota yang tidak jelas dikembalikan.',
   teknis: 'Express mencocokkan alamat dan metode dengan sebuah fungsi. Fungsi itu memeriksa data lagi, karena siapa pun bisa mengirim permintaan ke server tanpa lewat formulir Anda.',
   nama: 'Backend: server.js',
-  kode: () => `app.post('/api/pesanan', (req, res) => {
+  kode: () => `app.post('/api/pesanan', async (req, res) => {
   const menu = String(req.body.menu ?? '').trim();
   const jumlah = Number(req.body.jumlah);
 
@@ -67,11 +67,10 @@ const QUERY = {
   warung: 'Koki pergi ke gudang membawa nota. Pelanggan tidak pernah masuk ke sini sendiri.',
   teknis: 'Backend berbicara dengan database memakai bahasa SQL. Tanda tanya adalah tempat kosong yang diisi terpisah, supaya isian pelanggan tidak pernah dibaca sebagai perintah SQL.',
   nama: 'Backend: server.js',
-  kode: () => `const simpan = db.prepare(
-  'INSERT INTO pesanan (menu, jumlah) VALUES (?, ?) RETURNING *'
-);
-
-const pesanan = simpan.get(menu, jumlah);`,
+  kode: () => `const [hasil] = await db.execute(
+  'INSERT INTO pesanan (menu, jumlah) VALUES (?, ?)',
+  [menu, jumlah]
+);`,
 };
 
 const LANGKAH = {
@@ -82,12 +81,12 @@ const LANGKAH = {
       lokasi: 'Di database',
       judul: 'Database menyimpan satu baris baru',
       warung: 'Pesanan dicatat di buku gudang. Warung tutup pun, catatannya tetap ada.',
-      teknis: 'Tabel punya kolom dengan aturan yang jelas. Database memberi nomor id sendiri, lalu mengembalikan baris yang baru dibuat. Lihat tabel pesanan: barisnya sudah bertambah, padahal layar pelanggan belum berubah.',
+      teknis: 'Tabel punya kolom dengan aturan yang jelas. Database memberi nomor id sendiri, lalu memberitahukannya ke backend. Lihat tabel pesanan: barisnya sudah bertambah, padahal layar pelanggan belum berubah.',
       nama: 'Database: struktur tabel',
       kode: () => `CREATE TABLE pesanan (
-  id     INTEGER PRIMARY KEY,
-  menu   TEXT    NOT NULL,
-  jumlah INTEGER NOT NULL CHECK (jumlah > 0)
+  id     INT AUTO_INCREMENT PRIMARY KEY,
+  menu   VARCHAR(100) NOT NULL,
+  jumlah INT NOT NULL CHECK (jumlah > 0)
 );`,
     },
     {
@@ -97,7 +96,7 @@ const LANGKAH = {
       warung: 'Koki menyerahkan pesanan lewat loket yang sama. Pelayan membawanya ke depan.',
       teknis: 'Setiap jawaban punya kode status. 201 berarti "berhasil dibuat". Angka 4xx berarti permintaannya salah, 5xx berarti servernya yang bermasalah.',
       nama: 'Backend: server.js',
-      kode: (d, id) => `res.status(201).json(pesanan);
+      kode: (d, id) => `res.status(201).json({ id: hasil.insertId, menu, jumlah });
 
 // Yang benar-benar dikirim:
 // HTTP/1.1 201 Created
@@ -179,8 +178,8 @@ if (!jawaban.ok) {          // status 400 atau 500
       warung: 'Gudang terkunci. Notanya benar, tetapi koki tidak bisa mencatat.',
       teknis: 'Contohnya tabel belum dibuat, kata sandi database salah, atau penyimpanan penuh. Backend menangkap error ini supaya servernya tidak ikut berhenti.',
       kode: () => `try {
-  const pesanan = simpan.get(menu, jumlah);
-  res.status(201).json(pesanan);
+  const [hasil] = await db.execute(perintah, [menu, jumlah]);
+  res.status(201).json({ id: hasil.insertId, menu, jumlah });
 } catch (err) {
   console.error(err); // detail hanya untuk Anda, di log server
   res.status(500).json({
@@ -211,28 +210,29 @@ const BAGIAN = [
   { nama: 'Frontend', warung: 'Ruang depan', tugas: 'Menampilkan halaman dan menerima klik serta isian.', tempat: 'Di browser pengguna', alat: 'HTML, CSS, JavaScript. Nanti React.' },
   { nama: 'API', warung: 'Loket dapur', tugas: 'Menyepakati alamat dan format data, supaya dua sisi bisa saling bicara.', tempat: 'Di antara keduanya', alat: 'HTTP, JSON, fetch' },
   { nama: 'Backend', warung: 'Dapur', tugas: 'Memeriksa data, menjalankan aturan, dan menjaga rahasia.', tempat: 'Di server', alat: 'Node.js dan Express' },
-  { nama: 'Database', warung: 'Gudang', tugas: 'Menyimpan data supaya tetap ada setelah halaman ditutup.', tempat: 'Di server, tidak dibuka untuk umum', alat: 'SQL dengan SQLite, lalu PostgreSQL' },
+  { nama: 'Database', warung: 'Gudang', tugas: 'Menyimpan data supaya tetap ada setelah halaman ditutup.', tempat: 'Di server, tidak dibuka untuk umum', alat: 'SQL dengan MySQL' },
 ];
 
 // ---------- Peta belajar ----------
 // id dipakai untuk menyimpan centang. Jangan diubah setelah dipakai.
+// lab: nomor tugas di lab.html yang melatih tahap ini.
 const TAHAP = [
   {
-    id: 'siap', judul: 'Persiapan', ringkas: 'Kenali alat kerja dan cara web bekerja',
+    id: 'siap', lab: [3], judul: 'Persiapan', ringkas: 'Kenali alat kerja dan cara web bekerja',
     topik: ['Memasang VS Code dan browser modern', 'Membuat folder proyek dan membuka file .html di browser', 'Membuka DevTools dengan F12: tab Elements, Console, Network', 'Perintah terminal dasar: cd, ls, mkdir', 'Apa yang terjadi saat Anda membuka sebuah alamat web'],
     proyek: 'Buka situs favorit Anda, lalu lihat tab Network saat halaman dimuat. Temukan satu file HTML, satu CSS, dan satu gambar.',
     siap: 'Anda bisa menjelaskan beda browser dan server dengan kalimat sendiri.',
     sumber: [['MDN: cara web bekerja', 'https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works']],
   },
   {
-    id: 'html', judul: 'HTML dan CSS', ringkas: 'Frontend: susunan dan tampilan halaman',
+    id: 'html', lab: [1], judul: 'HTML dan CSS', ringkas: 'Frontend: susunan dan tampilan halaman',
     topik: ['Elemen dasar: judul, paragraf, daftar, tautan, gambar', 'Formulir: form, label, input, button', 'Elemen bermakna: header, nav, main, footer', 'Selector, warna, huruf, dan box model', 'Tata letak dengan Flexbox dan Grid', 'Tampilan yang rapi di ponsel dengan media query'],
     proyek: 'Buat halaman menu warung: nama, daftar menu dengan harga, dan formulir pesanan. Tombolnya belum perlu berfungsi.',
     siap: 'Anda bisa meniru susunan halaman sederhana tanpa menyalin kodenya.',
     sumber: [['MDN: belajar web dari awal', 'https://developer.mozilla.org/en-US/docs/Learn_web_development'], ['web.dev: Learn CSS', 'https://web.dev/learn/css'], ['Flexbox Froggy, belajar Flexbox lewat permainan', 'https://flexboxfroggy.com/']],
   },
   {
-    id: 'js', judul: 'JavaScript', ringkas: 'Frontend: membuat halaman bereaksi',
+    id: 'js', lab: [2], judul: 'JavaScript', ringkas: 'Frontend: membuat halaman bereaksi',
     topik: ['Variabel, tipe data, dan kondisi if', 'Fungsi, array, dan objek', 'Perulangan, map, dan filter', 'Mengubah halaman lewat DOM', 'Menangani klik dan submit', 'async, await, dan fetch'],
     proyek: 'Hidupkan formulir pesanan: setiap submit menambah baris ke daftar dan menghitung total. Muat ulang halaman, lalu perhatikan datanya hilang. Itulah alasan kita butuh backend dan database.',
     siap: 'Anda bisa membuat daftar belanja dengan tombol tambah dan hapus tanpa tutorial.',
@@ -246,21 +246,21 @@ const TAHAP = [
     sumber: [['Buku Pro Git bahasa Indonesia', 'https://git-scm.com/book/id/v2'], ['Dokumentasi GitHub Pages', 'https://docs.github.com/en/pages']],
   },
   {
-    id: 'back', judul: 'Backend dengan Node.js', ringkas: 'Backend: server pertama Anda',
+    id: 'back', lab: [4], judul: 'Backend dengan Node.js', ringkas: 'Backend: server pertama Anda',
     topik: ['Menjalankan JavaScript di luar browser dengan Node.js', 'npm dan package.json', 'Membuat server dan route dengan Express', 'Metode HTTP: GET, POST, PUT, DELETE', 'Membaca body JSON dan memeriksa isinya', 'Memilih kode status: 200, 201, 400, 404, 500'],
     proyek: 'Buat API dengan GET /api/menu dan POST /api/pesanan. Simpan dulu di array, lalu uji tanpa frontend memakai curl atau ekstensi REST Client.',
     siap: 'Anda bisa menambah satu route baru dan mengujinya tanpa melihat contoh.',
     sumber: [['Node.js: Learn', 'https://nodejs.org/en/learn'], ['Express: Hello World', 'https://expressjs.com/en/starter/hello-world.html']],
   },
   {
-    id: 'db', judul: 'Database dan SQL', ringkas: 'Database: data yang tidak hilang',
+    id: 'db', lab: [5], judul: 'Database dan SQL', ringkas: 'Database: data yang tidak hilang',
     topik: ['Tabel, baris, kolom, dan primary key', 'SELECT, INSERT, UPDATE, DELETE', 'WHERE, ORDER BY, dan LIMIT', 'Menghubungkan dua tabel dengan foreign key dan JOIN', 'Aturan kolom: NOT NULL, UNIQUE, CHECK', 'Query berparameter untuk mencegah SQL injection'],
-    proyek: 'Ganti array di server dengan tabel menu dan pesanan di SQLite. Matikan server, nyalakan lagi, dan pastikan pesanannya masih ada.',
+    proyek: 'Ganti array di server dengan tabel menu dan pesanan di MySQL. Matikan server, nyalakan lagi, dan pastikan pesanannya masih ada.',
     siap: 'Anda bisa menjawab "menu apa yang paling laku?" dengan satu query.',
-    sumber: [['SQLBolt, latihan SQL di browser', 'https://sqlbolt.com/'], ['Tutorial resmi PostgreSQL', 'https://www.postgresql.org/docs/current/tutorial.html']],
+    sumber: [['SQLBolt, latihan SQL di browser', 'https://sqlbolt.com/'], ['Tutorial resmi MySQL', 'https://dev.mysql.com/doc/refman/8.4/en/tutorial.html']],
   },
   {
-    id: 'hubung', judul: 'Menghubungkan semuanya', ringkas: 'Frontend, backend, dan database jadi satu aplikasi',
+    id: 'hubung', lab: [6], judul: 'Menghubungkan semuanya', ringkas: 'Frontend, backend, dan database jadi satu aplikasi',
     topik: ['Memanggil API sendiri dari halaman dengan fetch', 'Menampilkan keadaan memuat, kosong, dan gagal', 'Memahami CORS dan cara menghindarinya dengan satu alamat', 'Menyimpan pengaturan di environment variable', 'Melacak error dari Console ke Network ke log server'],
     proyek: 'Sambungkan formulir ke POST /api/pesanan dan daftar ke GET /api/pesanan. Buka di dua tab, pesan di satu tab, lalu muat ulang tab lainnya.',
     siap: 'Anda bisa menggambar perjalanan satu pesanan seperti simulasi di atas, tanpa melihatnya.',
@@ -274,9 +274,9 @@ const TAHAP = [
     sumber: [['OWASP: menyimpan kata sandi', 'https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html'], ['OWASP Top 10', 'https://owasp.org/www-project-top-ten/']],
   },
   {
-    id: 'rilis', judul: 'Menerbitkan ke internet', ringkas: 'Dari laptop Anda ke ponsel orang lain',
+    id: 'rilis', lab: [7, 8], judul: 'Menerbitkan ke internet', ringkas: 'Dari laptop Anda ke ponsel orang lain',
     topik: ['Beda hosting halaman statis dan hosting server', 'Memasang server dan database di layanan hosting', 'Mengisi environment variable di hosting', 'Domain dan HTTPS', 'Membaca log saat aplikasi sudah online', 'Membuat cadangan database'],
-    proyek: 'Terbitkan aplikasi warung, lalu minta satu teman memesan dari ponselnya. Pindahkan database ke PostgreSQL kalau hosting tidak menyimpan file secara permanen.',
+    proyek: 'Terbitkan aplikasi warung, lalu minta satu teman memesan dari ponselnya. Kalau hosting Anda hanya menyediakan PostgreSQL, konsep dan sebagian besar perintah SQL-nya sama.',
     siap: 'Orang lain bisa memakai aplikasi Anda saat laptop Anda mati.',
     sumber: [['Render: memasang aplikasi Express', 'https://render.com/docs/deploy-node-express-app']],
   },

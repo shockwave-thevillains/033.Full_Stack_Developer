@@ -195,6 +195,13 @@
       return label;
     }));
 
+    const latihan = (t.lab ?? []).map((n) => {
+      const p = buat('p');
+      const a = buat('a', `Latihan di lab: Tugas ${n}`, 'ke-lab');
+      a.href = `lab.html#tugas-${n}`;
+      p.append(a);
+      return p;
+    });
     const kanan = buat('div');
     const ul = buat('ul');
     ul.append(...t.sumber.map(([teks, url]) => {
@@ -204,7 +211,7 @@
       li.append(a);
       return li;
     }));
-    kanan.append(buat('h4', 'Kerjakan di proyek warung'), buat('p', t.proyek), buat('h4', 'Lanjut kalau'), buat('p', t.siap), buat('h4', 'Sumber belajar'), ul);
+    kanan.append(buat('h4', 'Kerjakan di proyek warung'), buat('p', t.proyek), buat('h4', 'Lanjut kalau'), buat('p', t.siap), ...latihan, buat('h4', 'Sumber belajar'), ul);
 
     const rinci = buat('div', undefined, 'rinci');
     rinci.append(kiri, kanan);

@@ -99,6 +99,18 @@ pre code{overflow-wrap:normal}
 .tiga h3{font:400 24px "Lilita One",sans-serif;margin:0}
 .tiga dl{margin:10px 0 0}.tiga dt{font-weight:700;margin-top:12px}.tiga dd{margin:0}
 
+/* Lab */
+#lab{background:#ffc83d;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 64px;align-items:center}
+.tombol-utama{display:inline-block;background:var(--cabai);color:#fff;font-weight:700;font-size:18px;text-decoration:none;padding:13px 28px;border-radius:8px;margin-top:8px}
+.tombol-utama:hover{background:#b82217}
+#lab ol{margin:0;padding:0;list-style:none;counter-reset:n;border-top:2px solid var(--tua)}
+#lab li{counter-increment:n;border-bottom:2px solid var(--tua)}
+#lab li a{display:grid;grid-template-columns:36px minmax(0,1fr);align-items:baseline;padding:9px 0;color:var(--tinta);font-weight:600;text-decoration:none}
+#lab li a::before{content:counter(n);font:400 24px/1 "Lilita One",sans-serif}
+#lab li a:hover{text-decoration:underline;text-underline-offset:4px}
+.rinci .ke-lab{font-weight:700;border:2px solid var(--toska);border-radius:8px;padding:8px 16px;text-decoration:none}
+.rinci .ke-lab:hover{background:var(--ubin)}
+
 /* Peta */
 .peta-kepala{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:32px;align-items:end;margin-bottom:28px}
 .maju p{margin:0 0 6px}.maju strong{font:400 40px/1 "Lilita One",sans-serif;color:var(--cabai)}
@@ -140,7 +152,7 @@ footer{background:var(--tua);color:#fff;padding-block:32px!important}
 footer p:last-child{margin:0}
 
 @media(max-width:900px){
-  .panggung,.editor{grid-template-columns:minmax(0,1fr)}
+  .panggung,.editor,#lab{grid-template-columns:minmax(0,1fr)}
   .penjelasan{order:-1}
   .tiga{grid-template-columns:repeat(2,minmax(0,1fr))}
   .tiga article:nth-child(3){border-left:0;padding-left:0}
