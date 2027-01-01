@@ -215,73 +215,73 @@ const BAGIAN = [
 
 // ---------- Peta belajar ----------
 // id dipakai untuk menyimpan centang. Jangan diubah setelah dipakai.
-// lab: nomor tugas di lab.html yang melatih tahap ini.
+// lab: id tugas di lab.html yang melatih tahap ini.
 const TAHAP = [
   {
-    id: 'siap', lab: [3], judul: 'Persiapan', ringkas: 'Kenali alat kerja dan cara web bekerja',
+    id: 'siap', lab: ['terminal'], judul: 'Persiapan', ringkas: 'Kenali alat kerja dan cara web bekerja',
     topik: ['Memasang VS Code dan browser modern', 'Membuat folder proyek dan membuka file .html di browser', 'Membuka DevTools dengan F12: tab Elements, Console, Network', 'Perintah terminal dasar: cd, ls, mkdir', 'Apa yang terjadi saat Anda membuka sebuah alamat web'],
     proyek: 'Buka situs favorit Anda, lalu lihat tab Network saat halaman dimuat. Temukan satu file HTML, satu CSS, dan satu gambar.',
     siap: 'Anda bisa menjelaskan beda browser dan server dengan kalimat sendiri.',
     sumber: [['MDN: cara web bekerja', 'https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works']],
   },
   {
-    id: 'html', lab: [1], judul: 'HTML dan CSS', ringkas: 'Frontend: susunan dan tampilan halaman',
+    id: 'html', lab: ['html'], judul: 'HTML dan CSS', ringkas: 'Frontend: susunan dan tampilan halaman',
     topik: ['Elemen dasar: judul, paragraf, daftar, tautan, gambar', 'Formulir: form, label, input, button', 'Elemen bermakna: header, nav, main, footer', 'Selector, warna, huruf, dan box model', 'Tata letak dengan Flexbox dan Grid', 'Tampilan yang rapi di ponsel dengan media query'],
     proyek: 'Buat halaman menu warung: nama, daftar menu dengan harga, dan formulir pesanan. Tombolnya belum perlu berfungsi.',
     siap: 'Anda bisa meniru susunan halaman sederhana tanpa menyalin kodenya.',
     sumber: [['MDN: belajar web dari awal', 'https://developer.mozilla.org/en-US/docs/Learn_web_development'], ['web.dev: Learn CSS', 'https://web.dev/learn/css'], ['Flexbox Froggy, belajar Flexbox lewat permainan', 'https://flexboxfroggy.com/']],
   },
   {
-    id: 'js', lab: [2], judul: 'JavaScript', ringkas: 'Frontend: membuat halaman bereaksi',
+    id: 'js', lab: ['css-js'], judul: 'JavaScript', ringkas: 'Frontend: membuat halaman bereaksi',
     topik: ['Variabel, tipe data, dan kondisi if', 'Fungsi, array, dan objek', 'Perulangan, map, dan filter', 'Mengubah halaman lewat DOM', 'Menangani klik dan submit', 'async, await, dan fetch'],
     proyek: 'Hidupkan formulir pesanan: setiap submit menambah baris ke daftar dan menghitung total. Muat ulang halaman, lalu perhatikan datanya hilang. Itulah alasan kita butuh backend dan database.',
     siap: 'Anda bisa membuat daftar belanja dengan tombol tambah dan hapus tanpa tutorial.',
     sumber: [['JavaScript.info bahasa Indonesia', 'https://id.javascript.info/'], ['MDN: memakai fetch', 'https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch']],
   },
   {
-    id: 'git', judul: 'Git dan GitHub', ringkas: 'Menyimpan riwayat kerja dan berani mencoba',
+    id: 'git', lab: ['git', 'github'], judul: 'Git dan GitHub', ringkas: 'Menyimpan riwayat kerja dan berani mencoba',
     topik: ['git init, add, commit', 'Menulis pesan commit yang jelas', 'Mengirim ke GitHub dengan push', 'Membuat branch untuk mencoba ide', 'File .gitignore, dan apa yang tidak boleh ikut terkirim'],
     proyek: 'Simpan proyek warung ke GitHub, lalu terbitkan halaman menunya dengan GitHub Pages.',
     siap: 'Anda bisa kembali ke versi kemarin tanpa panik.',
     sumber: [['Buku Pro Git bahasa Indonesia', 'https://git-scm.com/book/id/v2'], ['Dokumentasi GitHub Pages', 'https://docs.github.com/en/pages']],
   },
   {
-    id: 'back', lab: [4], judul: 'Backend dengan Node.js', ringkas: 'Backend: server pertama Anda',
+    id: 'back', lab: ['server', 'api'], judul: 'Backend dengan Node.js', ringkas: 'Backend: server pertama Anda',
     topik: ['Menjalankan JavaScript di luar browser dengan Node.js', 'npm dan package.json', 'Membuat server dan route dengan Express', 'Metode HTTP: GET, POST, PUT, DELETE', 'Membaca body JSON dan memeriksa isinya', 'Memilih kode status: 200, 201, 400, 404, 500'],
     proyek: 'Buat API dengan GET /api/menu dan POST /api/pesanan. Simpan dulu di array, lalu uji tanpa frontend memakai curl atau ekstensi REST Client.',
     siap: 'Anda bisa menambah satu route baru dan mengujinya tanpa melihat contoh.',
     sumber: [['Node.js: Learn', 'https://nodejs.org/en/learn'], ['Express: Hello World', 'https://expressjs.com/en/starter/hello-world.html']],
   },
   {
-    id: 'db', lab: [5], judul: 'Database dan SQL', ringkas: 'Database: data yang tidak hilang',
+    id: 'db', lab: ['mysql', 'sql'], judul: 'Database dan SQL', ringkas: 'Database: data yang tidak hilang',
     topik: ['Tabel, baris, kolom, dan primary key', 'SELECT, INSERT, UPDATE, DELETE', 'WHERE, ORDER BY, dan LIMIT', 'Menghubungkan dua tabel dengan foreign key dan JOIN', 'Aturan kolom: NOT NULL, UNIQUE, CHECK', 'Query berparameter untuk mencegah SQL injection'],
     proyek: 'Ganti array di server dengan tabel menu dan pesanan di MySQL. Matikan server, nyalakan lagi, dan pastikan pesanannya masih ada.',
     siap: 'Anda bisa menjawab "menu apa yang paling laku?" dengan satu query.',
     sumber: [['SQLBolt, latihan SQL di browser', 'https://sqlbolt.com/'], ['Tutorial resmi MySQL', 'https://dev.mysql.com/doc/refman/8.4/en/tutorial.html']],
   },
   {
-    id: 'hubung', lab: [6], judul: 'Menghubungkan semuanya', ringkas: 'Frontend, backend, dan database jadi satu aplikasi',
+    id: 'hubung', lab: ['hubung', 'debug'], judul: 'Menghubungkan semuanya', ringkas: 'Frontend, backend, dan database jadi satu aplikasi',
     topik: ['Memanggil API sendiri dari halaman dengan fetch', 'Menampilkan keadaan memuat, kosong, dan gagal', 'Memahami CORS dan cara menghindarinya dengan satu alamat', 'Menyimpan pengaturan di environment variable', 'Melacak error dari Console ke Network ke log server'],
     proyek: 'Sambungkan formulir ke POST /api/pesanan dan daftar ke GET /api/pesanan. Buka di dua tab, pesan di satu tab, lalu muat ulang tab lainnya.',
     siap: 'Anda bisa menggambar perjalanan satu pesanan seperti simulasi di atas, tanpa melihatnya.',
     sumber: [['MDN: CORS', 'https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS']],
   },
   {
-    id: 'aman', judul: 'Login dan keamanan', ringkas: 'Membedakan pelanggan dan pemilik warung',
+    id: 'aman', lab: ['login', 'sqli', 'xss'], judul: 'Login dan keamanan', ringkas: 'Membedakan pelanggan dan pemilik warung',
     topik: ['Beda autentikasi (siapa Anda) dan otorisasi (boleh apa)', 'Menyimpan kata sandi sebagai hash, bukan teks asli', 'Session dan cookie HttpOnly', 'Memeriksa hak akses di backend, bukan hanya menyembunyikan tombol', 'Mencegah XSS: tampilkan isian sebagai teks', 'Menjaga rahasia di luar kode dan di luar GitHub'],
     proyek: 'Tambahkan login pemilik. Hanya pemilik yang boleh mengubah menu dan menandai pesanan selesai. Coba langgar aturan itu sendiri lewat curl.',
     siap: 'Permintaan tanpa login ditolak server walaupun dikirim langsung ke API.',
     sumber: [['OWASP: menyimpan kata sandi', 'https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html'], ['OWASP Top 10', 'https://owasp.org/www-project-top-ten/']],
   },
   {
-    id: 'rilis', lab: [7, 8], judul: 'Menerbitkan ke internet', ringkas: 'Dari laptop Anda ke ponsel orang lain',
+    id: 'rilis', lab: ['docker', 'nginx', 'domain'], judul: 'Menerbitkan ke internet', ringkas: 'Dari laptop Anda ke ponsel orang lain',
     topik: ['Beda hosting halaman statis dan hosting server', 'Memasang server dan database di layanan hosting', 'Mengisi environment variable di hosting', 'Domain dan HTTPS', 'Membaca log saat aplikasi sudah online', 'Membuat cadangan database'],
     proyek: 'Terbitkan aplikasi warung, lalu minta satu teman memesan dari ponselnya. Kalau hosting Anda hanya menyediakan PostgreSQL, konsep dan sebagian besar perintah SQL-nya sama.',
     siap: 'Orang lain bisa memakai aplikasi Anda saat laptop Anda mati.',
     sumber: [['Render: memasang aplikasi Express', 'https://render.com/docs/deploy-node-express-app']],
   },
   {
-    id: 'naik', judul: 'Naik tingkat', ringkas: 'Alat yang dipakai tim, setelah dasarnya kuat',
+    id: 'naik', lab: ['uji', 'ssdlc', 'dast', 'waf'], judul: 'Naik tingkat', ringkas: 'Alat yang dipakai tim, setelah dasarnya kuat',
     topik: ['TypeScript: menangkap kesalahan sebelum dijalankan', 'React: menyusun tampilan dari komponen', 'Pengujian otomatis untuk API dan halaman', 'GitHub Actions: uji dan terbitkan otomatis', 'Docker: lingkungan yang sama di semua komputer'],
     proyek: 'Tulis ulang satu halaman warung dengan React dan TypeScript, lalu tambahkan satu tes untuk POST /api/pesanan.',
     siap: 'Anda bisa menjelaskan masalah apa yang diselesaikan tiap alat, bukan hanya cara memakainya.',
@@ -308,3 +308,28 @@ const KODE_AWAL = `<!DOCTYPE html>
   </ul>
 </body>
 </html>`;
+
+// Judul tugas di lab, sama dengan `judul` di lab-tugas.js dan lab-mahir.js
+const TUGAS_LAB = {
+  html: 'HTML dasar',
+  'css-js': 'CSS, JavaScript, dan Live Server',
+  terminal: 'Terminal Linux',
+  server: 'Server dan localhost',
+  mysql: 'Setting database MySQL',
+  sql: 'Bertanya pada data dengan SQL',
+  hubung: 'Menghubungkan frontend, backend, dan database',
+  git: 'Git: riwayat dan cabang',
+  github: 'GitHub dan pull request',
+  api: 'API lengkap dan Klien API',
+  debug: 'Mencari dan memperbaiki bug',
+  docker: 'Docker',
+  nginx: 'Domain lokal dengan Nginx',
+  domain: 'Domain sungguhan dan HTTPS',
+  uji: 'Uji otomatis dan CI',
+  sqli: 'SQL injection',
+  xss: 'XSS, sanitasi, dan CSP',
+  login: 'Login yang aman',
+  ssdlc: 'SSDLC: keamanan di setiap tahap',
+  dast: 'Memindai aplikasi yang berjalan',
+  waf: 'Memasang WAF'
+};

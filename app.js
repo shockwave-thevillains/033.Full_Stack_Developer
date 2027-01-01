@@ -195,10 +195,10 @@
       return label;
     }));
 
-    const latihan = (t.lab ?? []).map((n) => {
+    const latihan = (t.lab ?? []).map((id) => {
       const p = buat('p');
-      const a = buat('a', `Latihan di lab: Tugas ${n}`, 'ke-lab');
-      a.href = `lab.html#tugas-${n}`;
+      const a = buat('a', `Latihan di lab: ${TUGAS_LAB[id]}`, 'ke-lab');
+      a.href = `lab.html#tugas-${id}`;
       p.append(a);
       return p;
     });

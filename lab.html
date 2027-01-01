@@ -3,27 +3,27 @@
 <head>
 <meta charset="utf-8">
 <title>Lab Warung</title>
-<meta name="claude:search" content="Lab latihan web developer dalam bahasa Indonesia: tiruan desktop Linux di dalam browser dengan Terminal, Editor, Browser, Berkas, MySQL, dan toko Domain. Delapan tugas berpandu dari HTML dasar, localhost, setting MySQL, reverse proxy Nginx, sampai domain dan HTTPS, dengan tombol yang harus diklik disorot. Linux simulator, virtual desktop, coding sandbox, step-by-step tutorial.">
-<meta name="description" content="Latihan setting database, localhost, dan domain di tiruan desktop Linux, langkah demi langkah.">
+<meta name="claude:search" content="Lab latihan web developer dalam bahasa Indonesia: tiruan desktop Ubuntu di dalam browser dengan VS Code, Terminal, Browser dan DevTools, MySQL, Klien API, GitHub, Docker, pemindai keamanan, dan WAF. 21 tugas berpandu dari pemula sampai mahir: HTML, SQL, localhost, Git, pull request, API, Docker, Nginx, domain, CI, SQL injection, XSS, login aman, SSDLC, dan ModSecurity.">
+<meta name="description" content="Latihan jadi developer di tiruan desktop Ubuntu: VS Code, terminal, MySQL, GitHub, Docker, sampai keamanan dan WAF, langkah demi langkah.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Lilita+One&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Lilita+One&family=Ubuntu+Mono:wght@400;700&family=Ubuntu:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="lab.css">
 </head>
 <body>
 
 <header>
   <h1>Lab Warung</h1>
-  <p>Komputer Linux tiruan. Bebas dicoba, tidak ada yang bisa rusak.</p>
-  <a href="index.html">Kembali ke peta belajar</a>
+  <p>Komputer latihan. Bebas dicoba, tidak ada yang bisa rusak.</p>
+  <a href="index.html">Peta belajar</a>
 </header>
 
 <main>
 <section id="panel" aria-label="Petunjuk tugas">
   <details id="daftar-tugas">
     <summary><span id="nomor-tugas"></span><strong id="judul-tugas"></strong></summary>
-    <ol id="tugas"></ol>
+    <div id="tugas"></div>
   </details>
   <div id="langkah-bar"><i></i></div>
   <div id="langkah" aria-live="polite"></div>
@@ -33,77 +33,104 @@
   </div>
 </section>
 
-<section id="os" aria-label="Desktop Linux tiruan">
+<section id="os" aria-label="Desktop tiruan">
   <svg id="dinding" viewBox="0 0 1200 760" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-    <defs><linearGradient id="sore" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b8f8a"/><stop offset=".7" stop-color="#8fd8cc"/><stop offset="1" stop-color="#d8f3ea"/></linearGradient></defs>
-    <rect width="1200" height="760" fill="url(#sore)"/>
-    <circle cx="930" cy="250" r="70" fill="#ffe08a"/>
-    <path d="M0 470q160-120 330-40t330-50 300 20 240-40v400H0z" fill="#4fb3a6"/>
-    <path d="M0 560q200-110 420-30t420-20 360-10v260H0z" fill="#0d6b68"/>
-    <g transform="translate(300 400)">
-      <path d="M-20 190h420v40H-20z" fill="#083f42" opacity=".35"/>
-      <rect y="60" width="380" height="140" fill="#e4f4f1"/><rect x="250" y="60" width="130" height="140" fill="#c5e3dd"/>
-      <path d="M-24 62l34-62h360l34 62z" fill="#a33a1e"/><path d="M190 0h180l34 62H190z" fill="#862d16"/>
-      <path d="M0 62h380v26H0z" fill="#fff"/><path d="M0 62h38v26H0zM76 62h38v26H76zM152 62h38v26h-38zM228 62h38v26h-38zM304 62h38v26h-38z" fill="#d92d20"/>
-      <rect x="26" y="106" width="150" height="60" fill="#083f42"/><rect x="18" y="162" width="166" height="12" fill="#c98a4b"/>
-      <rect x="48" y="134" width="16" height="28" rx="4" fill="#ffc83d"/><rect x="74" y="140" width="16" height="22" rx="4" fill="#d92d20"/><rect x="100" y="130" width="16" height="32" rx="4" fill="#bfe8e0"/>
-      <rect x="276" y="112" width="62" height="88" fill="#0d6b68"/><circle cx="328" cy="158" r="4" fill="#ffc83d"/>
+    <rect width="1200" height="760" fill="#3d0f33"/>
+    <path d="M0 0h1200v330Q900 250 610 330T0 300z" fill="#300a24"/>
+    <circle cx="905" cy="170" r="54" fill="#ffe2c4"/><circle cx="884" cy="158" r="50" fill="#300a24"/>
+    <g fill="#ffe2c4"><circle cx="140" cy="90" r="2.5"/><circle cx="300" cy="160" r="2"/><circle cx="470" cy="70" r="2.5"/><circle cx="640" cy="130" r="2"/><circle cx="1060" cy="80" r="2.5"/><circle cx="1120" cy="220" r="2"/><circle cx="210" cy="230" r="2"/></g>
+    <path d="M0 470q160-120 330-40t330-50 300 20 240-40v400H0z" fill="#5e1b4f"/>
+    <path d="M0 560q200-110 420-30t420-20 360-10v260H0z" fill="#77216f"/>
+    <path d="M250 640q260-90 520 0z" fill="#e95420" opacity=".35"/>
+    <g transform="translate(320 400)">
+      <rect y="60" width="380" height="140" fill="#4a1740"/><rect x="250" y="60" width="130" height="140" fill="#3d1135"/>
+      <path d="M-24 62l34-62h360l34 62z" fill="#2c0920"/><path d="M0 62h380v26H0z" fill="#ffe2c4"/>
+      <path d="M0 62h38v26H0zM76 62h38v26H76zM152 62h38v26h-38zM228 62h38v26h-38zM304 62h38v26h-38z" fill="#e95420"/>
+      <rect x="26" y="106" width="150" height="60" fill="#ffc46b"/><rect x="18" y="162" width="166" height="12" fill="#2c0920"/>
+      <rect x="48" y="134" width="16" height="28" rx="4" fill="#77216f"/><rect x="74" y="140" width="16" height="22" rx="4" fill="#c7421a"/><rect x="100" y="130" width="16" height="32" rx="4" fill="#4a1740"/>
+      <rect x="276" y="112" width="62" height="88" fill="#ffc46b"/><circle cx="328" cy="158" r="4" fill="#4a1740"/>
+      <path d="M200 88v22" stroke="#2c0920" stroke-width="4"/><circle cx="200" cy="116" r="10" fill="#ffe2c4"/>
     </g>
-    <path d="M0 620q300-50 620-16t580-24v180H0z" fill="#083f42"/>
+    <path d="M0 620q300-50 620-16t580-24v180H0z" fill="#260819"/>
   </svg>
 
-  <div id="atas"><span>siswa@laptop</span><span id="jam"></span></div>
-  <div id="meja">
+  <div id="atas"><button type="button" id="aktivitas">Aktivitas</button><span id="jam"></span><span id="kanan"><span>siswa@laptop</span><button type="button" id="penuh">Layar penuh</button></span></div>
+  <nav id="dok" aria-label="Dock"><div id="dok-app"></div><button type="button" id="semua-app" aria-label="Tampilkan Aplikasi" title="Tampilkan Aplikasi"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 9h7v7H9zM20.5 9h7v7h-7zM32 9h7v7h-7zM9 20.5h7v7H9zM20.5 20.5h7v7h-7zM32 20.5h7v7h-7zM9 32h7v7H9zM20.5 32h7v7h-7zM32 32h7v7h-7z" fill="currentColor"/></svg></button></nav>
 
+  <div id="meja">
     <section class="jendela" id="j-berkas" data-app="berkas" aria-label="Berkas" hidden>
-      <header><h2>Berkas</h2></header>
       <div class="bilah"><button type="button" id="bk-naik">Naik</button><p id="bk-jalur"></p></div>
       <div class="isi"><ul id="bk-daftar"></ul></div>
     </section>
 
-    <section class="jendela" id="j-editor" data-app="editor" aria-label="Editor" hidden>
-      <header><h2>Editor</h2></header>
-      <div class="bilah">
-        <button type="button" id="ed-baru">File baru</button>
-        <button type="button" id="ed-simpan" class="utama">Simpan</button>
-        <p id="ed-status" role="status"></p>
-      </div>
-      <form id="ed-form" class="bilah" hidden>
-        <label for="ed-nama">Nama file di folder warung</label>
-        <input id="ed-nama" autocomplete="off" autocapitalize="off" spellcheck="false">
-        <button>Buat</button>
-      </form>
-      <div class="isi dua">
-        <ul id="ed-daftar" aria-label="File proyek"></ul>
-        <textarea id="ed-isi" aria-label="Isi file" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+    <section class="jendela gelap" id="j-kode" data-app="kode" aria-label="VS Code" hidden>
+      <div id="ks">
+        <nav id="ks-batang" aria-label="Panel samping VS Code">
+          <button type="button" data-sisi="file" aria-label="Explorer" title="Explorer"><svg viewBox="0 0 24 24"><path d="M14 3H8v14h11V8zM14 3v5h5M5 7v14h11"/></svg></button>
+          <button type="button" data-sisi="cari" aria-label="Search" title="Search"><svg viewBox="0 0 24 24"><circle cx="14" cy="10" r="6"/><path d="M10 15l-6 6"/></svg></button>
+          <button type="button" data-sisi="git" aria-label="Source Control" title="Source Control"><svg viewBox="0 0 24 24"><circle cx="7" cy="5" r="2"/><circle cx="7" cy="19" r="2"/><circle cx="17" cy="9" r="2"/><path d="M7 7v10M17 11q0 4-10 5"/></svg><i id="ks-lencana" hidden></i></button>
+          <button type="button" data-sisi="ekstensi" aria-label="Extensions" title="Extensions"><svg viewBox="0 0 24 24"><path d="M4 11h7v9H4zM11 13h8v7h-8zM4 4h7v7H4zM14 3h7v7h-7z"/></svg></button>
+        </nav>
+        <aside id="ks-sisi">
+          <div id="ks-s-file">
+            <h3>Explorer</h3>
+            <p class="ks-baris"><select id="ks-folder" aria-label="Folder proyek"></select></p>
+            <p class="ks-baris"><button type="button" id="ks-baru">New File</button><button type="button" id="ks-baru-folder">New Folder</button></p>
+            <form id="ks-form" hidden><input id="ks-nama" aria-label="Nama file baru" autocomplete="off" autocapitalize="off" spellcheck="false"><button>OK</button></form>
+            <ul id="ks-pohon"></ul>
+          </div>
+          <div id="ks-s-cari" hidden><h3>Search</h3><input id="ks-cari" aria-label="Cari di semua file" placeholder="Search" autocomplete="off" autocapitalize="off" spellcheck="false"><div id="ks-temu"></div></div>
+          <div id="ks-s-git" hidden><h3>Source Control</h3><div id="ks-git"></div></div>
+          <div id="ks-s-ekstensi" hidden><h3>Extensions</h3><ul id="ks-ekstensi"></ul></div>
+        </aside>
+        <div id="ks-utama">
+          <div id="ks-tab"><div id="ks-tab-isi"></div><button type="button" id="ks-simpan">Save</button></div>
+          <div id="ks-editor">
+            <div id="ks-nomor" aria-hidden="true"></div>
+            <div id="ks-area"><pre id="ks-warna" aria-hidden="true"></pre><textarea id="ks-isi" aria-label="Isi file" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off"></textarea></div>
+          </div>
+          <div id="ks-beda" tabindex="0" aria-label="Perbedaan file" hidden></div>
+          <div id="ks-sambut"><h3>VS Code</h3><p>Pilih file di kiri, atau tekan Ctrl+Shift+P untuk mencari perintah.</p></div>
+          <div id="ks-panel" hidden>
+            <div id="ks-panel-tab"><button type="button" data-panel="masalah">Problems</button><button type="button" data-panel="terminal">Terminal</button><button type="button" id="ks-panel-tutup" aria-label="Tutup panel">×</button></div>
+            <ul id="ks-masalah"></ul><div id="ks-term"></div>
+          </div>
+        </div>
+        <div id="ks-status"><button type="button" id="ks-cabang" hidden></button><button type="button" id="ks-hitung"></button><button type="button" id="ks-buka-term">Terminal</button><span id="ks-pesan" role="status"></span><span id="ks-pos"></span><span id="ks-bahasa"></span><button type="button" id="ks-live" hidden></button></div>
+        <div id="ks-palet" hidden><input id="ks-palet-in" aria-label="Perintah" autocomplete="off" autocapitalize="off" spellcheck="false"><ul id="ks-palet-isi"></ul></div>
       </div>
     </section>
 
-    <section class="jendela" id="j-terminal" data-app="terminal" aria-label="Terminal" hidden>
-      <header><h2>Terminal</h2></header>
-      <div class="bilah"><div id="term-tab"></div><button type="button" id="term-tambah" aria-label="Tab baru">+</button><button type="button" id="term-henti">Hentikan (Ctrl+C)</button></div>
-      <div class="isi" id="term">
-        <div id="term-out" role="log"></div>
-        <form id="term-form"><label for="term-in" id="term-prompt"></label><input id="term-in" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"></form>
-      </div>
+    <section class="jendela gelap" id="j-terminal" data-app="terminal" aria-label="Terminal" hidden>
+      <div id="term-rumah"><div id="term-kotak">
+        <div class="bilah"><div id="term-tab"></div><button type="button" id="term-tambah" aria-label="Tab baru">+</button><button type="button" id="term-henti">Hentikan (Ctrl+C)</button></div>
+        <div id="term">
+          <div id="term-out" role="log"></div>
+          <form id="term-form"><label for="term-in" id="term-prompt"></label><input id="term-in" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"></form>
+        </div>
+      </div></div>
     </section>
 
     <section class="jendela" id="j-browser" data-app="browser" aria-label="Browser" hidden>
-      <header><h2>Browser</h2></header>
       <form class="bilah" id="br-form">
         <button type="button" id="br-muat">Muat ulang</button>
         <span id="br-aman"></span>
         <input id="br-alamat" aria-label="Alamat" placeholder="Ketik alamat di sini" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="url">
         <button class="utama">Buka</button>
+        <button type="button" id="br-alat">DevTools</button>
       </form>
-      <div class="isi" id="br-isi">
+      <div id="br-isi">
         <div id="br-pesan"></div>
         <iframe id="br-halaman" title="Halaman web" sandbox="allow-scripts allow-forms" hidden></iframe>
+        <div id="br-alert" role="alertdialog" aria-labelledby="br-alert-dari" hidden><p id="br-alert-dari"></p><p id="br-alert-isi"></p><button type="button" class="utama" id="br-alert-ok">OK</button></div>
+      </div>
+      <div id="dt" hidden>
+        <div class="bilah" id="dt-tab"><button type="button" data-dt="console">Console</button><button type="button" data-dt="network">Network</button><button type="button" data-dt="cookies">Cookies</button></div>
+        <div id="dt-isi" tabindex="0" aria-label="Isi DevTools"></div>
       </div>
     </section>
 
     <section class="jendela" id="j-mysql" data-app="mysql" aria-label="MySQL" hidden>
-      <header><h2>MySQL</h2></header>
       <div class="isi" id="my-awal">
         <h3>Koneksi</h3>
         <p>Pilih server database yang mau dibuka.</p>
@@ -148,7 +175,7 @@
             </div>
             <form id="my-sql-form" hidden>
               <h3>Jalankan SQL</h3>
-              <textarea id="my-sql" aria-label="Perintah SQL" rows="3" spellcheck="false" autocapitalize="off"></textarea>
+              <textarea id="my-sql" aria-label="Perintah SQL" rows="5" spellcheck="false" autocapitalize="off"></textarea>
               <button id="my-jalankan" class="utama">Jalankan</button>
               <div class="gulir" id="my-hasil"></div>
             </form>
@@ -159,8 +186,35 @@
       </div>
     </section>
 
+    <section class="jendela" id="j-api" data-app="api" aria-label="Klien API" hidden>
+      <div class="isi dua" id="ap">
+        <ul id="ap-riwayat" aria-label="Riwayat permintaan"></ul>
+        <div>
+          <form id="ap-form">
+            <p class="ap-baris"><select id="ap-metode" aria-label="Metode"><option>GET</option><option>POST</option><option>PUT</option><option>PATCH</option><option>DELETE</option></select><input id="ap-url" aria-label="URL" value="http://localhost:3000/" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="utama" id="ap-kirim">Kirim</button></p>
+            <label for="ap-badan">Isi (JSON)</label><textarea id="ap-badan" rows="4" spellcheck="false" autocapitalize="off"></textarea>
+            <details><summary>Header tambahan</summary><textarea id="ap-kepala" aria-label="Header, satu per baris" placeholder="Nama: nilai" rows="2" spellcheck="false" autocapitalize="off"></textarea></details>
+          </form>
+          <div id="ap-hasil" aria-live="polite"><p>Jawaban dari server akan muncul di sini.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="jendela" id="j-github" data-app="github" aria-label="GitHub" hidden><div class="isi" id="gh"></div></section>
+
+    <section class="jendela" id="j-docker" data-app="docker" aria-label="Docker" hidden><div class="isi" id="dk"></div></section>
+
+    <section class="jendela" id="j-pindai" data-app="pindai" aria-label="Pemindai" hidden>
+      <form class="bilah" id="pi-form"><label for="pi-url">Target</label><input id="pi-url" value="http://localhost:3000/" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="utama" id="pi-mulai">Mulai pindai</button></form>
+      <div class="isi" id="pi-isi"><p>Pemindai membuka situs Anda seperti penyerang: mengikuti tautan, mencoba masukan aneh, lalu melaporkan celahnya. Ia hanya bisa menjangkau situs di dalam lab ini.</p></div>
+    </section>
+
+    <section class="jendela" id="j-pantau" data-app="pantau" aria-label="Pemantau" hidden>
+      <div class="bilah" id="pt-tab"><button type="button" data-pt="layanan">Layanan</button><button type="button" data-pt="akses">Akses Nginx</button><button type="button" data-pt="waf">WAF</button></div>
+      <div class="isi" id="pt-isi"></div>
+    </section>
+
     <section class="jendela" id="j-domain" data-app="domain" aria-label="Domain" hidden>
-      <header><h2>Domain</h2></header>
       <div class="isi">
         <form id="dm-form">
           <h3>Cari nama domain</h3>
@@ -185,19 +239,25 @@
     </section>
   </div>
 
-  <nav id="dok" aria-label="Aplikasi">
-    <button type="button" data-buka="berkas"><svg viewBox="0 0 48 48"><path d="M4 10h15l5 6h20v24H4z" fill="#e5ab1f"/><path d="M4 20h40v20H4z" fill="#ffc83d"/></svg><span>Berkas</span></button>
-    <button type="button" data-buka="editor"><svg viewBox="0 0 48 48"><path d="M8 4h24l8 8v32H8z" fill="#fff"/><path d="M32 4l8 8h-8z" fill="#b9d8d3"/><path d="M14 18h12M14 25h20M14 32h9" stroke="#0d6b68" stroke-width="3"/><path d="M26 38l2-7 13-13 5 5-13 13z" fill="#d92d20"/></svg><span>Editor</span></button>
-    <button type="button" data-buka="terminal"><svg viewBox="0 0 48 48"><rect x="3" y="7" width="42" height="34" rx="5" fill="#04282a"/><path d="M11 17l8 7-8 7M23 32h13" stroke="#8fe3d3" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Terminal</span></button>
-    <button type="button" data-buka="browser"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="#8fdcf0"/><path d="M4 24h40M24 4q-16 20 0 40M24 4q16 20 0 40M8 14q16 8 32 0M8 34q16-8 32 0" stroke="#0d6b68" stroke-width="3" fill="none"/></svg><span>Browser</span></button>
-    <button type="button" data-buka="mysql"><svg viewBox="0 0 48 48"><path d="M6 11v26c0 9 36 9 36 0V11z" fill="#d92d20"/><path d="M24 44c9 0 18-2 18-7V11H24z" fill="#b82217"/><ellipse cx="24" cy="11" rx="18" ry="7" fill="#ff8a7e"/><path d="M6 20c0 9 36 9 36 0M6 29c0 9 36 9 36 0" stroke="#fff" stroke-width="2.5" fill="none"/></svg><span>MySQL</span></button>
-    <button type="button" data-buka="domain"><svg viewBox="0 0 48 48"><path d="M22 6h5v38h-5z" fill="#a86d35"/><path d="M6 10h30l7 7-7 7H6z" fill="#fff"/><path d="M42 27H14l-6 6 6 6h28z" fill="#ffc83d"/><path d="M12 17h20M18 33h18" stroke="#0d6b68" stroke-width="3"/></svg><span>Domain</span></button>
-  </nav>
+  <div id="laci" role="dialog" aria-label="Aplikasi" hidden>
+    <input id="laci-cari" type="search" placeholder="Ketik untuk mencari aplikasi atau file" aria-label="Cari aplikasi atau file" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <div id="laci-app"></div>
+    <ul id="laci-file"></ul>
+    <p id="laci-kosong" hidden></p>
+  </div>
 </section>
 </main>
 
+<script src="lab-sql.js"></script>
+<script src="lab-node.js"></script>
+<script src="lab-waf.js"></script>
+<script src="lab-git.js"></script>
 <script src="lab-mesin.js"></script>
+<script src="lab-contoh.js"></script>
 <script src="lab-tugas.js"></script>
+<script src="lab-mahir.js"></script>
+<script src="lab-kode.js"></script>
+<script src="lab-app.js"></script>
 <script src="lab.js"></script>
 </body>
 </html>

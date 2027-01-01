@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Warung Full-Stack</title>
-<meta name="claude:search" content="Peta belajar full-stack developer dari nol dalam bahasa Indonesia. Simulasi interaktif mengikuti satu pesanan warung dari frontend ke backend ke database dan kembali, lengkap dengan kode dan skenario error. Ada sepuluh tahap belajar dengan daftar centang, proyek kecil, editor HTML langsung, dan lab Linux tiruan untuk latihan. Bergambar warung berwarna hijau toska dengan aksen merah cabai. Full-stack roadmap, web development learning path.">
+<meta name="claude:search" content="Peta belajar full-stack developer dari nol dalam bahasa Indonesia. Simulasi interaktif mengikuti satu pesanan warung dari frontend ke backend ke database dan kembali, lengkap dengan kode dan skenario error. Ada sepuluh tahap belajar dengan daftar centang, proyek kecil, editor HTML langsung, dan lab Ubuntu tiruan dengan 21 tugas dari pemula sampai keamanan dan WAF. Bergambar warung berwarna hijau toska dengan aksen merah cabai. Full-stack roadmap, web development learning path.">
 <meta name="description" content="Peta belajar full-stack developer dari nol: frontend, backend, database, dan cara menghubungkannya.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -190,21 +190,51 @@
 </section>
 
 <section id="lab" class="band">
-  <div>
-    <h2>Latihan di komputer Linux tiruan</h2>
-    <p class="antar">Lab ini punya Terminal, Editor, Browser, MySQL, dan toko Domain sendiri, semuanya di dalam halaman. Tiap langkah memberi tahu apa yang harus diklik atau diketik, dan tombolnya disorot.</p>
-    <p><a class="tombol-utama" href="lab.html">Buka lab</a></p>
+  <div class="lab-ajak">
+    <h2>Latihan di komputer Ubuntu tiruan</h2>
+    <div>
+      <p class="antar">Lab ini punya VS Code, Terminal, Browser dengan DevTools, MySQL, GitHub, Docker, Klien API, pemindai keamanan, dan WAF, semuanya di dalam halaman. Tiap langkah memberi tahu apa yang harus diklik atau diketik, dan tombolnya disorot.</p>
+      <p><a class="tombol-utama" href="lab.html">Buka lab</a></p>
+    </div>
   </div>
-  <ol>
-    <li><a href="lab.html#tugas-1">HTML dasar</a></li>
-    <li><a href="lab.html#tugas-2">CSS dan JavaScript</a></li>
-    <li><a href="lab.html#tugas-3">Terminal Linux</a></li>
-    <li><a href="lab.html#tugas-4">Server dan localhost</a></li>
-    <li><a href="lab.html#tugas-5">Setting database MySQL</a></li>
-    <li><a href="lab.html#tugas-6">Menghubungkan frontend, backend, dan database</a></li>
-    <li><a href="lab.html#tugas-7">Domain lokal dengan Nginx</a></li>
-    <li><a href="lab.html#tugas-8">Domain sungguhan dan HTTPS</a></li>
-  </ol>
+  <div class="lab-tingkat">
+    <div>
+      <h3>Pemula</h3>
+      <ol>
+        <li value="1"><a href="lab.html#tugas-html">HTML dasar</a></li>
+        <li value="2"><a href="lab.html#tugas-css-js">CSS, JavaScript, dan Live Server</a></li>
+        <li value="3"><a href="lab.html#tugas-terminal">Terminal Linux</a></li>
+        <li value="4"><a href="lab.html#tugas-server">Server dan localhost</a></li>
+        <li value="5"><a href="lab.html#tugas-mysql">Setting database MySQL</a></li>
+        <li value="6"><a href="lab.html#tugas-sql">Bertanya pada data dengan SQL</a></li>
+      </ol>
+    </div>
+    <div>
+      <h3>Menengah</h3>
+      <ol>
+        <li value="7"><a href="lab.html#tugas-hubung">Menghubungkan frontend, backend, dan database</a></li>
+        <li value="8"><a href="lab.html#tugas-git">Git: riwayat dan cabang</a></li>
+        <li value="9"><a href="lab.html#tugas-github">GitHub dan pull request</a></li>
+        <li value="10"><a href="lab.html#tugas-api">API lengkap dan Klien API</a></li>
+        <li value="11"><a href="lab.html#tugas-debug">Mencari dan memperbaiki bug</a></li>
+        <li value="12"><a href="lab.html#tugas-docker">Docker</a></li>
+        <li value="13"><a href="lab.html#tugas-nginx">Domain lokal dengan Nginx</a></li>
+        <li value="14"><a href="lab.html#tugas-domain">Domain sungguhan dan HTTPS</a></li>
+      </ol>
+    </div>
+    <div>
+      <h3>Mahir</h3>
+      <ol>
+        <li value="15"><a href="lab.html#tugas-uji">Uji otomatis dan CI</a></li>
+        <li value="16"><a href="lab.html#tugas-sqli">SQL injection</a></li>
+        <li value="17"><a href="lab.html#tugas-xss">XSS, sanitasi, dan CSP</a></li>
+        <li value="18"><a href="lab.html#tugas-login">Login yang aman</a></li>
+        <li value="19"><a href="lab.html#tugas-ssdlc">SSDLC: keamanan di setiap tahap</a></li>
+        <li value="20"><a href="lab.html#tugas-dast">Memindai aplikasi yang berjalan</a></li>
+        <li value="21"><a href="lab.html#tugas-waf">Memasang WAF</a></li>
+      </ol>
+    </div>
+  </div>
 </section>
 
 <section id="peta" class="band">
