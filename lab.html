@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Lab Warung</title>
 <meta name="claude:search" content="Lab latihan web developer dalam bahasa Indonesia: tiruan desktop Ubuntu di dalam browser dengan VS Code, Terminal, Browser dan DevTools, MySQL, Klien API, GitHub, Docker, pemindai keamanan, dan WAF. 21 tugas berpandu dari pemula sampai mahir: HTML, SQL, localhost, Git, pull request, API, Docker, Nginx, domain, CI, SQL injection, XSS, login aman, SSDLC, dan ModSecurity.">
-<meta name="description" content="Latihan jadi developer di tiruan desktop Ubuntu: VS Code, terminal, MySQL, GitHub, Docker, sampai keamanan dan WAF, langkah demi langkah.">
+<meta name="description" content="Latihan jadi developer di tiruan desktop Ubuntu: jalur Frontend dari HTML sampai React dan portofolio, dan jalur Full-stack sampai database, Docker, dan keamanan.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -90,7 +90,7 @@
             <div id="ks-area"><pre id="ks-warna" aria-hidden="true"></pre><textarea id="ks-isi" aria-label="Isi file" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off"></textarea></div>
           </div>
           <div id="ks-beda" tabindex="0" aria-label="Perbedaan file" hidden></div>
-          <div id="ks-sambut"><h3>VS Code</h3><p>Pilih file di kiri, atau tekan Ctrl+Shift+P untuk mencari perintah.</p></div>
+          <div id="ks-sambut"><h3>VS Code</h3><p>Pilih file di Explorer (ikon kertas di kiri), atau tekan Ctrl+Shift+P untuk mencari perintah.</p></div>
           <div id="ks-panel" hidden>
             <div id="ks-panel-tab"><button type="button" data-panel="masalah">Problems</button><button type="button" data-panel="terminal">Terminal</button><button type="button" id="ks-panel-tutup" aria-label="Tutup panel">×</button></div>
             <ul id="ks-masalah"></ul><div id="ks-term"></div>
@@ -117,7 +117,8 @@
         <span id="br-aman"></span>
         <input id="br-alamat" aria-label="Alamat" placeholder="Ketik alamat di sini" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="url">
         <button class="utama">Buka</button>
-        <button type="button" id="br-alat">DevTools</button>
+        <select id="br-layar" aria-label="Ukuran layar"><option value="">Sesuai jendela</option><option value="ponsel">Ponsel 360</option><option value="tablet">Tablet 768</option><option value="laptop">Laptop 1280</option></select>
+        <button type="button" id="br-alat">DevTools</button><span id="br-ukuran"></span>
       </form>
       <div id="br-isi">
         <div id="br-pesan"></div>
@@ -125,9 +126,15 @@
         <div id="br-alert" role="alertdialog" aria-labelledby="br-alert-dari" hidden><p id="br-alert-dari"></p><p id="br-alert-isi"></p><button type="button" class="utama" id="br-alert-ok">OK</button></div>
       </div>
       <div id="dt" hidden>
-        <div class="bilah" id="dt-tab"><button type="button" data-dt="console">Console</button><button type="button" data-dt="network">Network</button><button type="button" data-dt="cookies">Cookies</button></div>
+        <div class="bilah" id="dt-tab"><button type="button" data-dt="elements">Elements</button><button type="button" data-dt="console">Console</button><button type="button" data-dt="network">Network</button><button type="button" data-dt="simpanan">Local Storage</button><button type="button" data-dt="cookies">Cookies</button><button type="button" data-dt="audit">Audit</button></div>
         <div id="dt-isi" tabindex="0" aria-label="Isi DevTools"></div>
+        <form id="dt-form" hidden><label for="dt-masuk">&gt;</label><input id="dt-masuk" aria-label="Jalankan JavaScript di halaman" placeholder="Ketik JavaScript, lalu Enter" autocomplete="off" autocapitalize="off" spellcheck="false"></form>
       </div>
+    </section>
+
+    <section class="jendela" id="j-desain" data-app="desain" aria-label="Desain" hidden>
+      <div class="bilah"><p id="ds-nama"></p><button type="button" class="utama" id="ds-banding">Bandingkan dengan halaman saya</button></div>
+      <div id="ds"><div id="ds-kanvas"></div><div id="ds-rinci" aria-live="polite"></div></div>
     </section>
 
     <section class="jendela" id="j-mysql" data-app="mysql" aria-label="MySQL" hidden>
@@ -253,11 +260,16 @@
 <script src="lab-waf.js"></script>
 <script src="lab-git.js"></script>
 <script src="lab-mesin.js"></script>
+<script src="lab-halaman.js"></script>
+<script src="lab-vite.js"></script>
 <script src="lab-contoh.js"></script>
+<script src="lab-contoh-depan.js"></script>
 <script src="lab-tugas.js"></script>
 <script src="lab-mahir.js"></script>
+<script src="lab-depan.js"></script>
 <script src="lab-kode.js"></script>
 <script src="lab-app.js"></script>
+<script src="lab-desain.js"></script>
 <script src="lab.js"></script>
 </body>
 </html>

@@ -236,5 +236,11 @@ const Git = (() => {
   const rentan = (g) => { const P = pohon(g, g.cabang[g.utama]); let K; try { K = JSON.parse(P['package-lock.json'] ?? 'null'); } catch { K = null; } if (!K) return []; return Object.entries(K.packages).filter(([n, v]) => n && Mesin.KERENTANAN[n.replace('node_modules/', '')] && v.version).map(([n, v]) => [n.replace('node_modules/', ''), v.version]).filter(([n, v]) => n === 'lodash' && v.split('.').map(Number).reduce((s, y) => s * 1000 + y, 0) <= 4017023).map(([n, v]) => ({ nama: n, versi: v, ...Mesin.KERENTANAN[n] })); };
   const bocor = (g) => cariRahasia(g, [...new Set(Object.values(g.cabang).flatMap((h) => [...leluhur(g, h)]))]).filter((y, i, s) => s.findIndex((z) => z.rahasia === y.rahasia) === i).map((y) => ({ ...y, tutup: g.tutupRahasia.includes(y.rahasia) }));
 
-  return { perintah, gitleaks, yaml, status, tambah, komit, cari, buatRepo, kepalaHash, pohon, beda, potongan, pendek, urutKomit, leluhur, kunci, GH: { buat: buatGithub, buatPr, cekPr, bisaGabung, gabungPr, diffPr, diffCabang, komitCabang, rentan, bocor, pulihkan, jalankanAlur, salinKomit, prBuka } };
+  // GitHub Pages: melayani isi cabang yang dipilih di Settings, alamatnya https://siswa.github.io/NAMA-REPO/
+  function halaman(S, u, tipe) {
+    const [, nama, ...sisa] = decodeURIComponent(u.pathname).split('/'), g = S.github?.repo[`siswa/${nama}`], tidak = { status: 404, kepala: { 'content-type': 'text/html; charset=utf-8', server: 'GitHub.com' }, isi: "<!DOCTYPE html><title>Site not found</title><h1>404</h1><p>There isn't a GitHub Pages site here.</p>" };
+    if (u.hostname !== 'siswa.github.io' || !g?.pages || !g.cabang[g.pages.cabang]) return tidak; const P = pohon(g, g.cabang[g.pages.cabang]), d = g.pages.dir === '/docs' ? 'docs/' : ''; let j = sisa.join('/'); if (!j || j.endsWith('/')) j += 'index.html'; const isi = P[d + j]; return isi === undefined ? { ...tidak, isi: '<!DOCTYPE html><title>Page not found</title><h1>404</h1><p>File not found</p>' } : { status: 200, kepala: { 'content-type': tipe(j), server: 'GitHub.com' }, isi };
+  }
+
+  return { perintah, gitleaks, yaml, status, tambah, komit, cari, buatRepo, kepalaHash, pohon, beda, potongan, pendek, urutKomit, leluhur, kunci, GH: { halaman, buat: buatGithub, buatPr, cekPr, bisaGabung, gabungPr, diffPr, diffCabang, komitCabang, rentan, bocor, pulihkan, jalankanAlur, salinKomit, prBuka } };
 })();

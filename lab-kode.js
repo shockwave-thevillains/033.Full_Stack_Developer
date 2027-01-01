@@ -20,7 +20,8 @@ const AplikasiKode = (A) => {
     conf: [['k', '^\\s*#.*'], ['s', '"[^"\\n]*"|\'[^\'\\n]*\''], ['f', '\\$\\w+|\\$\\{[^}]*\\}'], ['w', '^\\s*[\\w./*-]+'], ['n', '\\b\\d[\\d.]*\\b']],
     md: [['w', '^#{1,6} .*'], ['s', '`[^`]*`'], ['a', '^\\s*(?:[-*]|\\d+\\.) '], ['f', '\\*\\*[^*]+\\*\\*']],
   };
-  const BAHASA = { js: ['js', 'JavaScript'], mjs: ['js', 'JavaScript'], html: ['html', 'HTML'], css: ['css', 'CSS'], json: ['json', 'JSON'], yml: ['yaml', 'YAML'], yaml: ['yaml', 'YAML'], sql: ['sql', 'SQL'], md: ['md', 'Markdown'] };
+  POLA.jsx = [...POLA.js.slice(0, 2), ['a', '<\\/?[A-Za-z][\\w.]*|\\/>|<\\/?>'], ['w', `\\b(?:${KATA_JS}|type|interface|string|number|boolean|void)\\b`], ...POLA.js.slice(3)];
+  const BAHASA = { jsx: ['jsx', 'JavaScript JSX'], tsx: ['jsx', 'TypeScript JSX'], ts: ['jsx', 'TypeScript'], svg: ['html', 'SVG'], js: ['js', 'JavaScript'], mjs: ['js', 'JavaScript'], html: ['html', 'HTML'], css: ['css', 'CSS'], json: ['json', 'JSON'], yml: ['yaml', 'YAML'], yaml: ['yaml', 'YAML'], sql: ['sql', 'SQL'], md: ['md', 'Markdown'] };
   const bahasa = (j) => BAHASA[ujung(j).split('.').pop()] ?? (ujung(j) === 'Dockerfile' ? ['conf', 'Dockerfile'] : ['conf', 'Plain Text']);
   const aman = (s) => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
   const siapPola = {};
@@ -31,14 +32,19 @@ const AplikasiKode = (A) => {
   }
 
   // ---------- Masalah ----------
-  const ingatMasalah = new Map();
+  const ingatMasalah = new Map(), ts = { kunci: null, m: [], jalan: false };
+  // File .ts dan .tsx diperiksa oleh TypeScript asli, di belakang layar, setelah siswa berhenti mengetik sebentar
+  function masalahTs(M, d, file) {
+    if (!file.length || !Mesin.versiDi(M, d, 'typescript')) return []; const k = file.map(([j, x]) => j + '\0' + x).join('\0'); if (ts.kunci !== k && !ts.jalan) { ts.jalan = true; setTimeout(async () => { let m = []; try { m = await Alat.periksaTs(M, d); } catch { /* pustaka belum termuat */ } ts.jalan = false; ts.kunci = k; ts.m = m.map((g) => ({ jalur: g.jalur, baris: g.baris, pesan: g.pesan, dari: `ts(${g.kode})` })); Mesin.kabari(); }, 350); } return ts.m.filter((m) => m.jalur.startsWith(d + '/'));
+  }
   function masalah() {
     const M = mesin(), d = akar(), h = [], lint = A.S.ekstensi.includes('eslint') && Mesin.versiDi(M, d, 'eslint') && baca(M, d + '/eslint.config.js') !== null;
     for (const [j, x] of Object.entries(Mesin.petaFile(M, d))) {
-      if (/\/(node_modules|\.git)\//.test(j) || !/\.(m?js|json|ya?ml)$/.test(j) || j.endsWith('package-lock.json')) continue;
-      let s = ingatMasalah.get(j); if (s?.isi !== x) { s = { isi: x, m: [] }; if (/\.m?js$/.test(j)) { const r = s; NodeTiruan.periksa(j, x).then((g) => { if (g && ingatMasalah.get(j) === r) { r.m.push({ baris: g.baris ?? 1, pesan: g.pesan, dari: 'js' }); Mesin.kabari(); } }); } else if (j.endsWith('.json')) { try { if (x.trim()) JSON.parse(x); } catch (e) { const p = Number(e.message.match(/position (\d+)/)?.[1] ?? 0); s.m.push({ baris: x.slice(0, p).split('\n').length, pesan: e.message.replace(/ in JSON.*/, ''), dari: 'json' }); } } else { try { Git.yaml(x); } catch (e) { s.m.push({ baris: Number(e.message.match(/line (\d+)/)?.[1] ?? 1), pesan: e.message.replace(/^line \d+: /, ''), dari: 'yaml' }); } } ingatMasalah.set(j, s); }
+      if (/\/(node_modules|\.git)\//.test(j) || !/\.(m?js|jsx|json|ya?ml)$/.test(j) || /package-lock\.json$|\/dist\//.test(j)) continue;
+      let s = ingatMasalah.get(j); if (s?.isi !== x) { s = { isi: x, m: [] }; if (/\.m?js$/.test(j)) { const r = s; NodeTiruan.periksa(j, x).then((g) => { if (g && ingatMasalah.get(j) === r) { r.m.push({ baris: g.baris ?? 1, pesan: g.pesan, dari: 'js' }); Mesin.kabari(); } }); } else if (j.endsWith('.jsx')) { const r = s; Halaman.pustaka('sucrase').then(() => { try { Sucrase.transform(x, { transforms: ['jsx', 'imports'], jsxRuntime: 'automatic', production: true }); } catch (e) { if (ingatMasalah.get(j) !== r) return; r.m.push({ baris: Number(e.message.match(/\((\d+):/)?.[1] ?? 1), pesan: e.message.replace(/^Error transforming [^:]*: | \(\d+:\d+\)$/g, ''), dari: 'jsx' }); Mesin.kabari(); } }).catch(() => {}); } else if (j.endsWith('.json')) { try { if (x.trim()) JSON.parse(x); } catch (e) { const p = Number(e.message.match(/position (\d+)/)?.[1] ?? 0); s.m.push({ baris: x.slice(0, p).split('\n').length, pesan: e.message.replace(/ in JSON.*/, ''), dari: 'json' }); } } else { try { Git.yaml(x); } catch (e) { s.m.push({ baris: Number(e.message.match(/line (\d+)/)?.[1] ?? 1), pesan: e.message.replace(/^line \d+: /, ''), dari: 'yaml' }); } } ingatMasalah.set(j, s); }
       h.push(...s.m.map((m) => ({ ...m, jalur: j })));
     }
+    h.push(...masalahTs(M, d, Object.entries(Mesin.petaFile(M, d)).filter(([j]) => /\.tsx?$/.test(j) && !/\/(node_modules|dist)\//.test(j))));
     if (lint) { const l = Mesin.lint(M, d); if (!l.galat) h.push(...l.map((m) => ({ jalur: m.jalur, baris: m.baris, pesan: m.pesan, dari: `eslint(${m.aturan})` }))); }
     return h;
   }
@@ -60,7 +66,7 @@ const AplikasiKode = (A) => {
   function simpan() {
     const f = U.editor; if (!f) return pesan('Buka file dulu.'); if (Mesin.milikSistem(f.jalur) && !f.sudo) return pesan('Izin ditolak. File sistem harus dibuka dengan sudo nano.');
     tulis(A.S.mesin[f.mesin], f.jalur, f.teks); draf.delete(kunci(f)); catat(A.S, 'ed:simpan:' + f.jalur);
-    if (A.S.liveServer && f.jalur.startsWith(A.S.liveServer) && /^http:\/\/(127\.0\.0\.1|localhost):5500\//.test(U.url ?? '')) A.kunjungi(U.url, { diam: true });
+    if (A.S.liveServer && f.jalur.startsWith(A.S.liveServer) && /^http:\/\/(127\.0\.0\.1|localhost):5500\//.test(U.url ?? '')) A.kunjungi(U.url, { diam: true }); else { const P = U.url && Mesin.hidup.get('laptop:' + (U.url.match(/^http:\/\/localhost:(\d+)/)?.[1] ?? '')); if (P?.vite && f.jalur.startsWith(P.dir + '/')) A.kunjungi(U.url, { diam: true }); }
     A.segarkan(); pesan('Tersimpan: ' + ujung(f.jalur));
   }
   function gambarIsi() {
@@ -87,7 +93,7 @@ const AplikasiKode = (A) => {
     const M = mesin(), d = akar(), B = K().buka, wadah = [];
     const pilihan = [...new Set([d, ...anak(M, Mesin.RUMAH).map((n) => Mesin.RUMAH + '/' + n).filter((j) => lihat(M, j)?.t === 'd' && !ujung(j).startsWith('.'))])];
     $('ks-folder').replaceChildren(...pilihan.map((j) => { const o = buat('option', ujung(j)); o.value = j; return o; })); $('ks-folder').value = d;
-    const isiDir = (j, dalam) => { const n = anak(M, j).filter((x) => x !== '.git').map((x) => [x, j + '/' + x]), dir = ([, p]) => ikuti(M, p)?.t === 'd'; for (const [x, p] of [...n.filter(dir), ...n.filter((y) => !dir(y))]) { const li = buat('li'), folder = dir([x, p]), r = p.slice(d.length + 1), terbuka = B[r] ?? x !== 'node_modules', b = buat('button', x); b.type = 'button'; b.style.paddingLeft = 8 + dalam * 12 + 'px'; const ubah = statusGit.get(r); if (ubah) { b.classList.add('git-' + ubah); b.append(buat('small', { baru: 'U', ubah: 'M', siap: 'A', konflik: '!' }[ubah])); }
+    const isiDir = (j, dalam) => { const n = anak(M, j).filter((x) => x !== '.git').map((x) => [x, j + '/' + x]), dir = ([, p]) => ikuti(M, p)?.t === 'd'; for (const [x, p] of [...n.filter(dir), ...n.filter((y) => !dir(y))]) { const li = buat('li'), folder = dir([x, p]), r = p.slice(d.length + 1), terbuka = B[r] ?? !['node_modules', 'dist'].includes(x), b = buat('button', x); b.type = 'button'; b.style.paddingLeft = 8 + dalam * 12 + 'px'; const ubah = statusGit.get(r); if (ubah) { b.classList.add('git-' + ubah); b.append(buat('small', { baru: 'U', ubah: 'M', siap: 'A', konflik: '!' }[ubah])); }
       if (folder) { b.classList.add('folder'); b.setAttribute('aria-expanded', terbuka); b.addEventListener('click', () => { B[r] = !terbuka; A.segarkan(); }); } else { b.dataset.file = p; b.dataset.jenis = ujung(p).split('.').pop(); if (draf.has(A.S.kerja.mesin + ':' + p)) b.classList.add('kotor'); if (U.editor?.jalur === p && U.editor.mesin === A.S.kerja.mesin) b.classList.add('aktif'); b.addEventListener('click', () => { bukaFile({ mesin: A.S.kerja.mesin, jalur: p }); A.segarkan(); }); } li.append(b); wadah.push(li); if (folder && terbuka) isiDir(p, dalam + 1); } };
     if (ikuti(M, d)?.t === 'd') isiDir(d, 0); $('ks-pohon').replaceChildren(...(wadah.length ? wadah : [buat('li', 'Folder ini masih kosong.')]));
   }

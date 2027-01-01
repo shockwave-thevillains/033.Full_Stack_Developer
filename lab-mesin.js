@@ -101,7 +101,7 @@ const Mesin = (() => {
       minta: (m) => mintaIkuti(S, m.url, { metode: m.metode, kepala: m.kepala, badan: m.badan, mesin: M, asal: 'node' }),
       dengar: (port) => { const k = `${M.nama}:${port}`; if (hidup.has(k) || (port === 80 && M.layanan.nginx) || (port === 3306 && M.layanan.mysql)) return { galat: true }; hidup.set(k, P); P.port = port; catat(S, 'node:jalan:' + port); ubah(); return {}; },
       tutup: () => hidup.delete(`${M.nama}:${P.port}`),
-      tulis: (j, isi) => { tulis(M, j, isi); ubah(); }, uji: o.uji,
+      tulis: (j, isi) => { tulis(M, j, isi); ubah(); }, uji: o.uji, halaman: o.halaman,
     });
     P.akhir = P.proses.akhir.then((kode) => { if (P.port !== null && hidup.get(`${M.nama}:${P.port}`) === P) hidup.delete(`${M.nama}:${P.port}`); return kode; });
     return P;
@@ -288,7 +288,7 @@ const Mesin = (() => {
     }
     if (!/^https?:$/.test(u.protocol)) return gagal('ERR_UNKNOWN_URL_SCHEME', 'Awali alamat dengan http://, https://, atau file://.');
     const https = u.protocol === 'https:', port = Number(u.port || (https ? 443 : 80));
-    const t = cariMesin(S, M, u.hostname, port);
+    const pages = /^[\w-]+\.github\.io$/.test(u.hostname), t = pages ? { ada: true, M: S.mesin.server, port } : cariMesin(S, M, u.hostname, port);
     if (!t.ada) return gagal('ERR_NAME_NOT_RESOLVED', `Nama ${u.hostname} tidak punya alamat IP. Periksa ejaan, /etc/hosts, atau catatan DNS-nya.`);
     if (t.jauh) return gagal('ERR_CONNECTION_TIMED_OUT', `Tidak ada yang menjawab di ${t.ip}. Mungkin alamat IP-nya salah.`);
     if (!t.M) return MATI(port);
@@ -296,7 +296,7 @@ const Mesin = (() => {
       const buka = S.firewall.some((f) => /nginx full/i.test(f) || f === String(port) || f === port + '/tcp') || (port === 80 && S.firewall.some((f) => /nginx http$/i.test(f)));
       if (!buka) return gagal('ERR_CONNECTION_TIMED_OUT', `Firewall di server belum mengizinkan port ${port}.`);
     }
-    if (https) {
+    if (https && !pages) {
       const b = (t.M.nginx ?? []).filter((x) => x.listen.some((l) => l.port === 443 && l.ssl));
       if (!b.length) return MATI(port);
       if (!b.some((x) => x.nama.includes(u.hostname))) return gagal('ERR_CERT_COMMON_NAME_INVALID', `Sertifikat di server bukan untuk ${u.hostname}.`);
@@ -304,7 +304,8 @@ const Mesin = (() => {
     const k = Object.fromEntries(Object.entries(kepala).map(([a, b]) => [a.toLowerCase(), String(b)]));
     const r = { metode, host: u.hostname, port: t.port, https, ip: t.luar ? '198.51.100.23' : '127.0.0.1', url: u.pathname + u.search, badan: badan ?? '', kepala: { host: u.host, 'user-agent': asal === 'curl' ? 'curl/8.5.0' : asal === 'node' ? 'node' : AGEN, accept: '*/*', ...k, ...(badan ? { 'content-length': String(new TextEncoder().encode(badan).length) } : {}) } };
     const mulai = performance.now();
-    const h = await hubungi(S, t.M, r);
+    const h = pages ? Git.GH.halaman(S, u, tipeFile) : await hubungi(S, t.M, r);
+    if (asal === 'uji') return h.gagal ? h : { ...h, url: u.href, isi: metode === 'HEAD' ? '' : h.isi }; // pemeriksa tugas tidak ikut tercatat
     const nomor = ++S.nomorHttp;
     const catatan = { nomor, asal, metode, url: u.href, badan: (badan ?? '').slice(0, 2000), kirim: r.kepala, ms: Math.max(1, Math.round(performance.now() - mulai)) };
     if (h.gagal) { S.http.push({ ...catatan, gagal: h.gagal }); if (S.http.length > 80) S.http.shift(); return h; }
@@ -343,6 +344,7 @@ const Mesin = (() => {
 
   // ---------- Terminal ----------
   const sesiBaru = (id, mesin = 'laptop') => ({ id, mesin, cwd: RUMAH, mode: 'shell', keluaran: [], riwayat: [], sql: null, sisa: '', env: {} });
+  const alat = {}; // vite, tsc, dan lain-lain dari lab-vite.js
   const berjalan = new Map(); // id sesi → program yang menempati terminal
   const tampilJalur = (j) => (j === RUMAH ? '~' : j.startsWith(RUMAH + '/') ? '~' + j.slice(RUMAH.length) : j);
   const prompt = (t) => (t.mode === 'mysql' ? (t.sisa.trim() ? '    -> ' : 'mysql> ') : t.mode === 'sandi' ? 'Enter password: ' : t.mode === 'proses' || t.mode === 'sibuk' ? '' : `siswa@${t.mesin}:${tampilJalur(t.cwd)}$ `);
@@ -426,7 +428,7 @@ const Mesin = (() => {
       const cetak = ke || !akhir ? keTampung : luar.cetak;
       const env = {}; while (/^\w+=/.test(a[0] ?? '') && a.length) { const s = a.shift(); env[s.slice(0, s.indexOf('='))] = s.slice(s.indexOf('=') + 1); }
       if (!a.length) { Object.assign(t.env, env); continue; }
-      const x = { S, t, M, ui: luar.ui, env: { ...t.env, ...env }, masuk, cetak, galat: buang ? () => {} : gabung ? cetak : luar.galat, tty: !ke && akhir && !t.M };
+      const x = { S, t, M, ui: luar.ui, bin: luar.bin, env: { ...t.env, ...env }, masuk, cetak, galat: buang ? () => {} : gabung ? cetak : luar.galat, tty: !ke && akhir && !t.M };
       const h = await perintah(x, a);
       kode = h === true ? 1 : typeof h === 'number' ? h : 0;
       if (ke) { if (ke !== '/dev/null') tulis(M, ke, (tambah ? baca(M, ke) ?? '' : '') + (tampung.length ? tampung.join('\n') + '\n' : '')); } else masuk = tampung;
@@ -461,6 +463,7 @@ const Mesin = (() => {
     '  Berkas    pwd ls cd mkdir touch cat cp mv rm ln echo nano code',
     '  Teks      grep head tail wc sort uniq cut',
     '  Proyek    node npm npx git gitleaks',
+    '  Frontend  npm create vite, npm run dev, npx tsc, npx playwright, npx svgo',
     '  Database  mysql mysqldump',
     '  Server    nginx certbot docker systemctl ufw ssh',
     '  Jaringan  curl dig',
@@ -654,7 +657,7 @@ const Mesin = (() => {
         return salah("Lab ini mengenal: sudo ufw status, sudo ufw allow 'Nginx Full'");
       }
       case 'certbot': return certbot(x, a, sudo, salah);
-      default: return salah(`${c}: command not found`, ...(t.M ? [] : ['Ketik help untuk melihat perintah yang dikenal lab ini.'])), 127;
+      default: if (x.bin && Object.hasOwn(alat, c)) return alat[c](x, a, salah); return salah(`${c}: command not found`, ...(t.M ? [] : ['Ketik help untuk melihat perintah yang dikenal lab ini.'])), 127;
     }
   }
 
@@ -711,7 +714,7 @@ const Mesin = (() => {
 
   // ---------- npm ----------
   // nama: [versi terbaru, jumlah paket ikutannya]. Angkanya dari npm sungguhan.
-  const KATALOG = { express: ['5.3.0', 68], mysql2: ['3.27.0', 11], helmet: ['9.0.0', 1], 'express-rate-limit': ['8.7.6', 2], 'express-session': ['1.19.0', 11], bcryptjs: ['3.0.3', 1], 'sanitize-html': ['2.19.0', 16], lodash: ['4.18.1', 1], cors: ['2.8.5', 3], eslint: ['10.17.0', 77] };
+  const KATALOG = { react: ['19.3.1', 1], 'react-dom': ['19.3.1', 2], vite: ['8.4.6', 15], '@vitejs/plugin-react': ['6.4.0', 2], '@types/react': ['19.3.4', 2], '@types/react-dom': ['19.3.0', 1], typescript: ['5.9.3', 1], '@playwright/test': ['1.66.1', 3], svgo: ['4.0.1', 15], express: ['5.3.0', 68], mysql2: ['3.27.0', 11], helmet: ['9.0.0', 1], 'express-rate-limit': ['8.7.6', 2], 'express-session': ['1.19.0', 11], bcryptjs: ['3.0.3', 1], 'sanitize-html': ['2.19.0', 16], lodash: ['4.18.1', 1], cors: ['2.8.5', 3], eslint: ['10.17.0', 77] };
   const banding = (p, q) => { const a = p.split('.').map(Number), b = q.split('.').map(Number); return a[0] - b[0] || a[1] - b[1] || a[2] - b[2]; };
   const rentanKah = (n, v) => n === 'lodash' && banding(v, '4.17.23') <= 0;
   const KERENTANAN = { lodash: { rentang: '<=4.17.23', tingkat: 'high', isi: [['Command Injection in lodash', 'GHSA-35jh-r3h4-6jhm'], ['Regular Expression Denial of Service (ReDoS) in lodash', 'GHSA-29mw-wpgm-hmr9'], ['lodash vulnerable to Code Injection via `_.template` imports key names', 'GHSA-r5fr-rjxr-66jc'], ['Lodash has Prototype Pollution Vulnerability in `_.unset` and `_.omit` functions', 'GHSA-xxjr-mmjv-4gpg']] } };
@@ -726,6 +729,7 @@ const Mesin = (() => {
   async function npm(x, a, salah) {
     const { S, t, M, cetak } = x; const d = t.cwd, pj = d + '/package.json';
     if (/^(-v|--version)$/.test(a[0] ?? '')) { cetak('10.9.8'); return false; }
+    if (['create', 'init'].includes(a[0]) && a[1] && !a[1].startsWith('-')) return alat['create-vite'](x, a.slice(1), salah);
     if (a[0] === 'init') { const p = { name: ujung(d).toLowerCase(), version: '1.0.0', type: 'module', main: 'server.js', scripts: { start: 'node server.js' } }; tulisJson(M, pj, p); cetak(`Wrote to ${pj}:`, '', JSON.stringify(p, null, 2)); return false; }
     const p = bacaPaket(M, d);
     if (p === 'rusak') return salah('npm error code EJSONPARSE', `npm error path ${pj}`, 'npm error JSON.parse Failed to parse JSON data.');
@@ -733,7 +737,7 @@ const Mesin = (() => {
     const skrip = async (nama) => {
       const q = p?.scripts?.[nama]; if (!q) return salah(`npm error Missing script: "${nama}"`, 'npm error', 'npm error To see a list of scripts, run:', 'npm error   npm run');
       cetak('', `> ${p.name}@${p.version} ${nama}`, `> ${q}`, '');
-      return jalankanBaris(S, t, M, q, { ui: x.ui, cetak: x.cetak, galat: x.galat });
+      return jalankanBaris(S, t, M, [q, ...a.slice(a.indexOf('--') + 1 || a.length)].join(' '), { ui: x.ui, cetak: x.cetak, galat: x.galat, bin: true });
     };
     if (a[0] === 'ci') {
       if (baca(M, d + '/package-lock.json') === null) return salah('npm error code EUSAGE', 'npm error The `npm ci` command can only install with an existing package-lock.json.');
@@ -770,7 +774,8 @@ const Mesin = (() => {
   }
   function npx(x, a, salah) {
     const { t, M, cetak } = x; a = a.filter((y) => y !== '-y' && y !== '--yes');
-    if (a[0] !== 'eslint') return salah('Lab ini hanya mengenal: npx eslint .');
+    if (a[0] !== 'eslint' && Object.hasOwn(alat, a[0]) && a[0] !== 'create-vite') return a[0] === 'svgo' || versiDi(M, t.cwd, a[0] === 'playwright' ? '@playwright/test' : a[0] === 'tsc' ? 'typescript' : a[0]) ? alat[a[0]](x, a.slice(1), salah) : salah(`npm error could not determine executable to run`, `Pasang dulu paketnya di folder proyek ini.`);
+    if (a[0] !== 'eslint') return salah('Lab ini mengenal: npx eslint, vite, tsc, playwright, svgo.');
     const d = t.cwd; if (!versiDi(M, d, 'eslint')) return salah('ESLint belum dipasang. Jalankan dulu: npm install -D eslint');
     const h = lint(M, d); if (h.galat) return salah('', `ESLint: 10.17.0`, '', h.galat), 2;
     const per = {}; for (const m of h) (per[m.jalur] ??= []).push(m);
@@ -971,6 +976,10 @@ const Mesin = (() => {
     return salah('Lab ini mengenal: docker compose up -d, up --build -d, ps, logs, down.');
   }
 
+  // Program yang menempati terminal tetapi tidak dijalankan oleh node(), misalnya Vite
+  async function prosesPanjang({ S, t, M }, P, ulang) { hidup.set(`${M.nama}:${P.port}`, P); if (!t.M) { berjalan.set(t.id, P); t.jalan = ulang; t.mode = 'proses'; catat(S, 'node:jalan:' + P.port); } ubah(); const k = await P.akhir; hidup.delete(`${M.nama}:${P.port}`); berjalan.delete(t.id); t.jalan = null; return k; }
+  async function sambilJalan(t, P) { if (!t.M) berjalan.set(t.id, P); const k = await P.akhir; berjalan.delete(t.id); return k; }
+
   // ---------- Ctrl+C, Tab, dan pemulihan ----------
   function hentikan(S, t) {
     const P = berjalan.get(t.id);
@@ -981,7 +990,7 @@ const Mesin = (() => {
   // Setelah halaman lab dimuat ulang, program Node yang tadinya berjalan dinyalakan lagi.
   function pulihkan(S) {
     for (const k of S.docker.kontainer) k.M.nama ||= 'k' + k.id;
-    for (const t of S.tab) if (t.mode === 'proses' || t.mode === 'sibuk') { t.mode = 'shell'; if (t.jalan) { const a = t.jalan; t.keluaran.push({ j: 'biasa', t: '(Lab dimuat ulang, server dinyalakan lagi.)' }); t.mode = 'proses'; const cetak = (...b) => b.forEach((y) => String(y).split('\n').forEach((z) => t.keluaran.push({ j: 'biasa', t: z }))); node({ S, t, M: mesinSesi(S, t), env: t.env, cetak, galat: cetak }, a, (...b) => { cetak(...b); return true; }).then(() => { t.mode = 'shell'; ubah(); }); } }
+    for (const t of S.tab) if (t.mode === 'proses' || t.mode === 'sibuk') { t.mode = 'shell'; if (t.jalan) { const a = t.jalan; t.keluaran.push({ j: 'biasa', t: '(Lab dimuat ulang, server dinyalakan lagi.)' }); t.mode = 'proses'; const bantu = a[0][0] === '@' ? alat[a[0].slice(1)] : null; const cetak = (...b) => b.forEach((y) => String(y).split('\n').forEach((z) => t.keluaran.push({ j: 'biasa', t: z }))); (bantu ? (x, b, s) => bantu(x, b.slice(1), s) : node)({ S, t, M: mesinSesi(S, t), env: t.env, cetak, galat: cetak }, a, (...b) => { cetak(...b); return true; }).then(() => { t.mode = 'shell'; ubah(); }); } }
   }
   const KATA_TAB = ['cat', 'cd', 'clear', 'code', 'curl', 'docker', 'echo', 'git', 'gitleaks', 'grep', 'help', 'ls', 'mkdir', 'mysql', 'nano', 'nginx', 'node', 'npm', 'npx', 'pwd', 'sudo', 'systemctl', 'touch'];
   function lengkapi(S, t, teks) {
@@ -994,5 +1003,5 @@ const Mesin = (() => {
     return m[1] + dir + sama + (cocok.length === 1 && lihat(M, rapikan(sama, di))?.t === 'd' ? '/' : '');
   }
 
-  return { RUMAH, PROYEK, IP_SERVER, DASAR, KATALOG, baru, catat, pernah, rapikan, induk, ujung, lihat, ikuti, baca, tulis, folder, anak, isiFolder, hapus, pindah, petaFile, milikSistem, tambahLog, masukMysql, hasilSql, minta, mintaIkuti, mintaBrowser, kueUntuk, simpanKue, kepalaTeks, ALASAN, sesiBaru, prompt, terminal, jalankanBaris, hentikan, pulihkan, lengkapi, tanyaDns, cariMesin, pasangNginx, muatNginx, periksaNginx, lint, versiDi, cariRentan, KERENTANAN, bacaPaket, pasangPaket, kunciPaket, tulisJson, bacaEnv, hidup, matikanSemua, hentiKontainer, nyalakanKontainer, hapusKontainer, saatBerubah: (f) => { ubah = f; }, kabari: () => ubah() };
+  return { alat, prosesPanjang, sambilJalan, jalankanNode, RUMAH, PROYEK, IP_SERVER, DASAR, KATALOG, baru, catat, pernah, rapikan, induk, ujung, lihat, ikuti, baca, tulis, folder, anak, isiFolder, hapus, pindah, petaFile, milikSistem, tambahLog, masukMysql, hasilSql, minta, mintaIkuti, mintaBrowser, kueUntuk, simpanKue, kepalaTeks, ALASAN, sesiBaru, prompt, terminal, jalankanBaris, hentikan, pulihkan, lengkapi, tanyaDns, cariMesin, pasangNginx, muatNginx, periksaNginx, lint, versiDi, cariRentan, KERENTANAN, bacaPaket, pasangPaket, kunciPaket, tulisJson, bacaEnv, hidup, matikanSemua, hentiKontainer, nyalakanKontainer, hapusKontainer, saatBerubah: (f) => { ubah = f; }, kabari: () => ubah() };
 })();

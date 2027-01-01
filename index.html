@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Warung Full-Stack</title>
-<meta name="claude:search" content="Peta belajar full-stack developer dari nol dalam bahasa Indonesia. Simulasi interaktif mengikuti satu pesanan warung dari frontend ke backend ke database dan kembali, lengkap dengan kode dan skenario error. Ada sepuluh tahap belajar dengan daftar centang, proyek kecil, editor HTML langsung, dan lab Ubuntu tiruan dengan 21 tugas dari pemula sampai keamanan dan WAF. Bergambar warung berwarna hijau toska dengan aksen merah cabai. Full-stack roadmap, web development learning path.">
+<meta name="claude:search" content="Peta belajar full-stack developer dari nol dalam bahasa Indonesia. Simulasi interaktif mengikuti satu pesanan warung dari frontend ke backend ke database dan kembali, lengkap dengan kode dan skenario error. Ada sepuluh tahap belajar dengan daftar centang, proyek kecil, editor HTML langsung, dan lab Ubuntu tiruan dengan 39 tugas dalam dua jalur: Frontend (HTML sampai React) dan Full-stack (sampai keamanan dan WAF). Bergambar warung berwarna hijau toska dengan aksen merah cabai. Full-stack roadmap, web development learning path.">
 <meta name="description" content="Peta belajar full-stack developer dari nol: frontend, backend, database, dan cara menghubungkannya.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -193,13 +193,61 @@
   <div class="lab-ajak">
     <h2>Latihan di komputer Ubuntu tiruan</h2>
     <div>
-      <p class="antar">Lab ini punya VS Code, Terminal, Browser dengan DevTools, MySQL, GitHub, Docker, Klien API, pemindai keamanan, dan WAF, semuanya di dalam halaman. Tiap langkah memberi tahu apa yang harus diklik atau diketik, dan tombolnya disorot.</p>
-      <p><a class="tombol-utama" href="lab.html">Buka lab</a></p>
+      <p class="antar">Lab ini punya VS Code, Terminal, Browser dengan DevTools, aplikasi Desain, MySQL, GitHub, Docker, dan lainnya, semuanya di dalam halaman. Tiap langkah memberi tahu apa yang harus diklik atau diketik, dan tombolnya disorot.</p>
+      <p class="lab-tombol"><a class="tombol-utama" href="lab.html#frontend">Mulai jalur Frontend</a> <a class="tombol-kedua" href="lab.html#lengkap">Mulai jalur Full-stack</a></p>
     </div>
+  </div>
+  <div class="lab-jalur">
+    <h3>Jalur Frontend</h3>
+    <p>Dari HTML sampai React, portofolio yang terbit, dan empat tantangan tanpa contoh kode. Nomor yang tidak ada di sini adalah tugas dasar, Git, GitHub, mencari bug, dan XSS dari jalur full-stack.</p>
+  </div>
+  <div class="lab-tingkat empat">
+    <div>
+      <h4>Tampilan</h4>
+      <ol>
+        <li value="3"><a href="lab.html#tugas-semantik">HTML bermakna dan formulir</a></li>
+        <li value="4"><a href="lab.html#tugas-kotak">Box model, warna, dan huruf</a></li>
+        <li value="5"><a href="lab.html#tugas-tataletak">Flexbox dan Grid</a></li>
+        <li value="6"><a href="lab.html#tugas-ponsel">Tampilan ponsel</a></li>
+        <li value="7"><a href="lab.html#tugas-desain">Meniru desain</a></li>
+        <li value="8"><a href="lab.html#tugas-tantangan-tampilan">Tantangan: halaman katering</a></li>
+      </ol>
+    </div>
+    <div>
+      <h4>JavaScript</h4>
+      <ol>
+        <li value="9"><a href="lab.html#tugas-data">Array dan objek</a></li>
+        <li value="10"><a href="lab.html#tugas-dom">DOM dan event</a></li>
+        <li value="11"><a href="lab.html#tugas-simpan">Formulir dan localStorage</a></li>
+        <li value="12"><a href="lab.html#tugas-ambil">Mengambil data dari API</a></li>
+        <li value="13"><a href="lab.html#tugas-tantangan-js">Tantangan: belanja dapur</a></li>
+      </ol>
+    </div>
+    <div>
+      <h4>React</h4>
+      <ol>
+        <li value="14"><a href="lab.html#tugas-komponen">Vite dan komponen React</a></li>
+        <li value="15"><a href="lab.html#tugas-state">State, props, dan efek</a></li>
+        <li value="16"><a href="lab.html#tugas-typescript">TypeScript</a></li>
+        <li value="17"><a href="lab.html#tugas-tantangan-react">Tantangan: kasir</a></li>
+      </ol>
+    </div>
+    <div>
+      <h4>Siap kerja</h4>
+      <ol>
+        <li value="22"><a href="lab.html#tugas-akses">Aksesibilitas dan kecepatan</a></li>
+        <li value="23"><a href="lab.html#tugas-portofolio">Uji halaman dan portofolio</a></li>
+        <li value="24"><a href="lab.html#tugas-tantangan-akhir">Tantangan akhir: reservasi meja</a></li>
+      </ol>
+    </div>
+  </div>
+  <div class="lab-jalur">
+    <h3>Jalur Full-stack</h3>
+    <p>Frontend, backend, database, sampai keamanan aplikasi.</p>
   </div>
   <div class="lab-tingkat">
     <div>
-      <h3>Pemula</h3>
+      <h4>Pemula</h4>
       <ol>
         <li value="1"><a href="lab.html#tugas-html">HTML dasar</a></li>
         <li value="2"><a href="lab.html#tugas-css-js">CSS, JavaScript, dan Live Server</a></li>
@@ -210,7 +258,7 @@
       </ol>
     </div>
     <div>
-      <h3>Menengah</h3>
+      <h4>Menengah</h4>
       <ol>
         <li value="7"><a href="lab.html#tugas-hubung">Menghubungkan frontend, backend, dan database</a></li>
         <li value="8"><a href="lab.html#tugas-git">Git: riwayat dan cabang</a></li>
@@ -223,7 +271,7 @@
       </ol>
     </div>
     <div>
-      <h3>Mahir</h3>
+      <h4>Mahir</h4>
       <ol>
         <li value="15"><a href="lab.html#tugas-uji">Uji otomatis dan CI</a></li>
         <li value="16"><a href="lab.html#tugas-sqli">SQL injection</a></li>
