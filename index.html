@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Warung Full-Stack</title>
+<meta name="claude:search" content="Peta belajar full-stack developer dari nol dalam bahasa Indonesia. Simulasi interaktif mengikuti satu pesanan warung dari frontend ke backend ke database dan kembali, lengkap dengan kode dan skenario error. Ada sepuluh tahap belajar dengan daftar centang, proyek kecil, dan editor HTML langsung. Bergambar warung berwarna hijau toska dengan aksen merah cabai. Full-stack roadmap, web development learning path.">
+<meta name="description" content="Peta belajar full-stack developer dari nol: frontend, backend, database, dan cara menghubungkannya.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Lilita+One&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="band kepala">
+  <nav aria-label="Bagian halaman">
+    <a href="#simulasi">Simulasi</a>
+    <a href="#bagian">Gambaran besar</a>
+    <a href="#peta">Peta belajar</a>
+    <a href="#coba">Coba menulis kode</a>
+  </nav>
+  <h1>Belajar jadi developer lewat satu warung</h1>
+  <p>Aplikasi web bekerja seperti warung. Pelanggan memesan di depan, dapur mengolah, gudang menyimpan. Ikuti satu pesanan dari klik sampai tersimpan, lalu pelajari tiap bagiannya satu per satu.</p>
+</header>
+
+<main>
+<section id="simulasi" aria-label="Simulasi satu pesanan">
+  <div class="adegan" id="adegan" data-aktif="depan" data-pelayan="nota" data-koki="" data-skenario="normal">
+    <svg viewBox="0 0 1200 400" role="img" aria-label="Potongan warung: ruang depan sebagai frontend, dapur sebagai backend, gudang sebagai database">
+      <defs>
+        <linearGradient id="langit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fdcf0"/><stop offset="1" stop-color="#e2f7f3"/></linearGradient>
+        <linearGradient id="baja" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dbe6e8"/><stop offset="1" stop-color="#a9bcc0"/></linearGradient>
+        <pattern id="ubin" width="32" height="32" patternUnits="userSpaceOnUse"><rect width="32" height="32" fill="#f7fcfb"/><path d="M32 0V32H0" fill="none" stroke="#d3e8e4" stroke-width="2"/></pattern>
+      </defs>
+
+      <!-- Ruang depan -->
+      <rect width="400" height="360" fill="#38b6aa"/>
+      <rect y="236" width="400" height="124" fill="url(#ubin)"/>
+      <rect y="230" width="400" height="8" fill="#0d6b68"/>
+      <rect x="26" y="106" width="92" height="96" rx="4" fill="#fff"/>
+      <rect x="33" y="113" width="78" height="82" fill="url(#langit)"/>
+      <path d="M33 195v-22q20-18 38-4 18-16 40 2v24z" fill="#3f9b57"/>
+      <path d="M71 113v82M33 154h78" stroke="#fff" stroke-width="5"/>
+      <g transform="translate(-44 0)">
+        <rect x="290" y="120" width="84" height="88" rx="4" fill="#083f42"/>
+        <text x="332" y="141" class="papan-menu" text-anchor="middle">Menu</text>
+        <path d="M302 154h38M302 168h46M302 182h32M302 196h42M354 154h10M354 168h10M354 182h10M354 196h10" stroke="#d6f1ec" stroke-width="4" stroke-linecap="round"/>
+      </g>
+      <!-- Dapur -->
+      <rect x="400" width="400" height="360" fill="url(#ubin)"/>
+      <rect x="640" y="0" width="76" height="70" fill="#a9bcc0"/>
+      <path d="M604 120l30-50h88l30 50z" fill="url(#baja)"/>
+      <rect x="600" y="118" width="156" height="12" rx="2" fill="#7d9499"/>
+      <path d="M440 120h120" stroke="#7d9499" stroke-width="6" stroke-linecap="round"/>
+      <path d="M460 120v34M496 120v28M532 120v36" stroke="#7d9499" stroke-width="5"/>
+      <circle cx="460" cy="164" r="13" fill="#a9bcc0"/><rect x="484" y="146" width="24" height="26" rx="4" fill="#d92d20"/><circle cx="532" cy="166" r="14" fill="#083f42"/>
+      <rect x="596" y="266" width="164" height="94" fill="url(#baja)"/>
+      <rect x="596" y="266" width="164" height="10" fill="#7d9499"/>
+      <circle cx="622" cy="296" r="6" fill="#083f42"/><circle cx="646" cy="296" r="6" fill="#083f42"/>
+      <rect x="616" y="314" width="124" height="34" rx="3" fill="#8ba1a6"/>
+      <g class="api"><path d="M650 266q-4-14 6-24 2 10 8 12 2-10 10-16 0 12 8 16 4-4 4-10 12 12 4 22z" fill="#ffc83d"/><path d="M662 266q0-10 8-14 2 8 10 14z" fill="#d92d20"/></g>
+      <path d="M622 226h100q-6 30-50 30t-50-30z" fill="#24393c"/><path d="M720 230l34-12" stroke="#24393c" stroke-width="8" stroke-linecap="round"/>
+      <path d="M632 226q40-18 80 0z" fill="#ffc83d"/>
+      <!-- Gudang -->
+      <rect x="800" width="400" height="360" fill="#147f7a"/>
+      <g fill="#c98a4b"><rect x="1000" y="150" width="176" height="10"/><rect x="1000" y="222" width="176" height="10"/><rect x="1000" y="294" width="176" height="10"/><rect x="1000" y="112" width="8" height="248"/><rect x="1168" y="112" width="8" height="248"/></g>
+      <g fill="#a86d35"><rect x="1008" y="160" width="160" height="4"/><rect x="1008" y="232" width="160" height="4"/><rect x="1008" y="304" width="160" height="4"/></g>
+      <g id="toples">
+        <rect x="1016" y="116" width="30" height="34" rx="5" fill="#d92d20"/><rect x="1054" y="122" width="30" height="28" rx="5" fill="#fff"/><rect x="1092" y="112" width="30" height="38" rx="5" fill="#ffc83d"/><rect x="1130" y="120" width="30" height="30" rx="5" fill="#bfe8e0"/>
+        <rect x="1016" y="184" width="66" height="38" fill="#e0a766"/><path d="M1016 197h66M1016 210h66" stroke="#a86d35" stroke-width="3"/>
+        <rect x="1094" y="188" width="30" height="34" rx="5" fill="#bfe8e0"/><rect x="1132" y="182" width="28" height="40" rx="5" fill="#fff"/>
+        <path d="M1018 294q-4-44 26-46 30 2 26 46z" fill="#f3ead8"/><path d="M1034 250q10-8 20 0" stroke="#a86d35" stroke-width="4" fill="none"/>
+        <path d="M1084 294q-4-40 24-42 28 2 24 42z" fill="#e5d8bd"/>
+        <rect x="1016" y="320" width="70" height="40" fill="#e0a766"/><path d="M1016 334h70M1016 347h70" stroke="#a86d35" stroke-width="3"/>
+        <rect x="1096" y="312" width="58" height="48" rx="6" fill="#8fd3ff"/>
+      </g>
+      <!-- Peredup ruang yang tidak aktif -->
+      <rect class="redup" data-ruang="depan" width="400" height="360"/>
+      <rect class="redup" data-ruang="dapur" x="400" width="400" height="360"/>
+      <rect class="redup" data-ruang="gudang" x="800" width="400" height="360"/>
+      <!-- Lantai dan dinding pemisah -->
+      <rect y="360" width="1200" height="40" fill="#083f42"/>
+      <rect y="360" width="1200" height="6" fill="#0d6b68"/>
+      <path d="M388 0h24v186h-24zM388 272h24v88h-24z" fill="#0a5552"/>
+      <rect x="362" y="264" width="76" height="12" rx="2" fill="#c98a4b"/>
+      <path d="M788 0h24v148h-24z" fill="#0a5552"/>
+      <!-- Papan nama -->
+      <g class="nama" text-anchor="middle">
+        <path d="M130 0v34M270 0v34M530 0v34M670 0v34M930 0v34M1070 0v34" stroke="#083f42" stroke-width="3"/>
+        <rect x="110" y="34" width="180" height="60" rx="6"/><text x="200" y="62">Frontend</text><text x="200" y="84" class="kecil">ruang depan</text>
+        <rect x="510" y="34" width="180" height="60" rx="6"/><text x="600" y="62">Backend</text><text x="600" y="84" class="kecil">dapur</text>
+        <rect x="910" y="34" width="180" height="60" rx="6"/><text x="1000" y="62">Database</text><text x="1000" y="84" class="kecil">gudang</text>
+        <rect x="356" y="146" width="88" height="34" rx="6"/><text x="400" y="169" class="kecil tebal">loket API</text>
+      </g>
+      <!-- Tanda gangguan -->
+      <g class="tanda tutup"><rect x="350" y="192" width="100" height="62" fill="#a9bcc0"/><path d="M350 204h100M350 216h100M350 228h100M350 240h100" stroke="#7d9499" stroke-width="3"/><rect x="360" y="206" width="80" height="32" rx="4" fill="#d92d20"/><text x="400" y="229" text-anchor="middle">Tutup</text></g>
+      <g class="tanda kunci"><rect x="1018" y="196" width="140" height="40" rx="5" fill="#d92d20"/><text x="1088" y="223" text-anchor="middle">Terkunci</text></g>
+
+      <!-- Pelanggan dan meja -->
+      <g>
+        <path d="M30 360l6-58h56l6 58h-11l-5-34H46l-5 34z" fill="#d92d20"/><path d="M26 226q0-10 10-10h10l6 88H34z" fill="#d92d20"/>
+        <path d="M58 302h56v58H96v-36H58z" fill="#24393c"/><path d="M94 352h26v8H94z" fill="#fff"/>
+        <path d="M50 306q-4-66 22-68 28 2 24 68z" fill="#ffc83d"/><path d="M50 306q-4-66 22-68-10 20-8 68z" fill="#e5ab1f"/>
+        <circle cx="74" cy="216" r="20" fill="#b9764a"/><path d="M52 218q-2-28 24-26 18 2 18 18-20 2-28-4-2 10-8 20z" fill="#24393c"/>
+        <path d="M82 258l34 14" stroke="#b9764a" stroke-width="11" stroke-linecap="round"/>
+        <rect x="114" y="252" width="14" height="25" rx="3" fill="#083f42" transform="rotate(14 121 264)"/>
+        <rect x="118" y="284" width="110" height="10" rx="3" fill="#c98a4b"/><path d="M132 294h10v66h-10zM204 294h10v66h-10z" fill="#a86d35"/>
+        <rect x="146" y="262" width="11" height="22" rx="3" fill="#d92d20"/><rect x="149" y="255" width="5" height="8" fill="#fff"/>
+        <g class="hidangan"><path d="M178 258h24l-4 26h-16z" fill="#c8641d"/><path d="M178 258h24l-1 7h-22z" fill="#fff"/><path d="M194 260l8-20" stroke="#d92d20" stroke-width="3"/></g>
+      </g>
+      <!-- Pelayan -->
+      <g id="pelayan" class="orang"><g transform="translate(0 360)">
+        <path d="M-15-70h30l-3 66H2l-2-46-2 46h-10z" fill="#24393c"/><path d="M-15-6h15v6h-15zM1-6h17v6H1z" fill="#fff"/>
+        <path d="M-20-66q-4-62 20-64 24 2 20 64z" fill="#fff"/><path d="M-20-66q-4-62 20-64-10 24-8 64z" fill="#d5e8e5"/>
+        <path d="M-14-104h28l4 56h-36z" fill="#d92d20"/>
+        <circle cy="-150" r="19" fill="#c98557"/><path d="M-21-150q0-24 22-23 20 1 19 17-22 0-29-7-3 8-12 13z" fill="#24393c"/>
+        <path d="M10-112l26 14" stroke="#c98557" stroke-width="10" stroke-linecap="round"/>
+        <g class="nota" transform="translate(38 -126)"><path d="M0 0h26v34l-4-4-5 4-4-4-5 4-4-4-4 4z" fill="#fff" stroke="#083f42" stroke-width="2"/><path d="M5 9h16M5 16h16M5 23h9" stroke="#083f42" stroke-width="2.5"/></g>
+        <g class="piring" transform="translate(28 -130)"><path d="M12 0h24l-4 26H16z" fill="#c8641d"/><path d="M12 0h24l-1 7H13z" fill="#fff"/><rect y="26" width="48" height="6" rx="3" fill="#7d9499"/></g>
+        <g class="gagal" transform="translate(50 -118)"><circle r="17" fill="#d92d20"/><path d="M-6-6L6 6M6-6L-6 6" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g>
+      </g></g>
+      <!-- Koki -->
+      <g id="koki" class="orang"><g transform="translate(0 360)">
+        <path d="M-16-70h32l-3 66H2l-2-46-2 46h-11z" fill="#0d6b68"/><path d="M-16-6h16v6h-16zM1-6h18v6H1z" fill="#24393c"/>
+        <path d="M-22-64q-4-66 22-68 26 2 22 68z" fill="#fff"/><path d="M-22-64q-4-66 22-68-11 24-9 68z" fill="#d5e8e5"/>
+        <path d="M-15-106h30l4 58h-38z" fill="#0d6b68"/>
+        <circle cy="-152" r="20" fill="#a9653c"/><path d="M-19-160h38v-10q12-4 8-16-6-10-16-6-10-10-22 0-14-4-16 8 0 10 8 14z" fill="#fff" stroke="#c3d9d6" stroke-width="2"/>
+        <path d="M10-112l26 14" stroke="#a9653c" stroke-width="10" stroke-linecap="round"/>
+        <g class="nota" transform="translate(38 -126)"><path d="M0 0h26v34l-4-4-5 4-4-4-5 4-4-4-4 4z" fill="#fff" stroke="#083f42" stroke-width="2"/><path d="M5 9h16M5 16h16M5 23h9" stroke="#083f42" stroke-width="2.5"/></g>
+        <g class="buku" transform="translate(28 -122)"><rect width="42" height="30" rx="3" fill="#d92d20"/><rect x="3" y="3" width="36" height="24" fill="#fff"/><path d="M21 3v24M7 10h10M7 16h10M25 10h10M25 16h7" stroke="#083f42" stroke-width="2"/></g>
+        <g class="gagal" transform="translate(50 -118)"><circle r="17" fill="#d92d20"/><path d="M-6-6L6 6M6-6L-6 6" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g>
+      </g></g>
+    </svg>
+  </div>
+
+  <div class="band kendali">
+    <div class="tombol">
+      <button id="mundur" type="button">Sebelumnya</button>
+      <button id="maju" type="button" class="utama">Langkah berikutnya</button>
+      <button id="putar" type="button" aria-pressed="false">Putar otomatis</button>
+    </div>
+    <ol id="titik" aria-label="Langkah simulasi"></ol>
+    <fieldset id="skenario">
+      <legend>Coba buat masalah</legend>
+      <label><input type="radio" name="skenario" value="normal" checked> Lancar</label>
+      <label><input type="radio" name="skenario" value="kosong"> Isian kosong</label>
+      <label><input type="radio" name="skenario" value="mati"> Server mati</label>
+      <label><input type="radio" name="skenario" value="db"> Database bermasalah</label>
+    </fieldset>
+  </div>
+
+  <div class="band panggung">
+    <div class="layar">
+      <h2>Yang dilihat pelanggan</h2>
+      <div class="browser">
+        <p class="alamat">warung.example</p>
+        <form id="form-pesan" novalidate>
+          <label for="menu">Menu</label>
+          <input id="menu" name="menu" value="Es teh" maxlength="40" autocomplete="off">
+          <label for="jumlah">Jumlah</label>
+          <input id="jumlah" name="jumlah" type="number" min="1" max="99" value="2">
+          <button class="utama">Pesan</button>
+        </form>
+        <p id="pesan-error" role="alert"></p>
+        <p class="judul-daftar">Pesanan masuk</p>
+        <ul id="daftar"></ul>
+      </div>
+      <h3>Isi tabel <code>pesanan</code> di database</h3>
+      <table><thead><tr><th>id</th><th>menu</th><th>jumlah</th></tr></thead><tbody id="tabel"></tbody></table>
+      <p class="catatan">Ini simulasi di dalam browser. Kodenya asli, tetapi tidak ada server yang dihubungi.</p>
+    </div>
+    <div class="penjelasan" aria-live="polite">
+      <p id="lokasi"></p>
+      <h2 id="judul"></h2>
+      <p id="warung"></p>
+      <p id="teknis"></p>
+      <p id="nama-kode"></p>
+      <pre tabindex="0"><code id="kode"></code></pre>
+    </div>
+  </div>
+</section>
+
+<section id="bagian" class="band">
+  <h2>Setiap aplikasi web punya tiga bagian dan satu penghubung</h2>
+  <p class="antar">Media sosial, toko online, dan aplikasi kasir memakai susunan yang sama. Yang berbeda hanya isinya.</p>
+  <div class="tiga" id="tiga"></div>
+  <p class="antar">Peta di bawah memakai JavaScript di depan dan di belakang, supaya Anda cukup belajar satu bahasa dulu. Kalau nanti pindah ke PHP, Python, atau Go, konsepnya tetap sama.</p>
+</section>
+
+<section id="peta" class="band">
+  <div class="peta-kepala">
+    <div>
+      <h2>Peta belajar dari nol sampai aplikasi Anda online</h2>
+      <p class="antar">Semua tahap membangun satu proyek yang sama: aplikasi pesanan warung. Kerjakan berurutan, dan pindah tahap setelah bisa, bukan setelah selesai membaca.</p>
+    </div>
+    <div class="maju">
+      <p><strong id="angka">0</strong> <span id="dari"></span></p>
+      <div class="bar"><i id="isi-bar"></i></div>
+      <button id="hapus" type="button">Hapus centang</button>
+    </div>
+  </div>
+  <div id="tahap"></div>
+</section>
+
+<section id="coba" class="band">
+  <h2>Tulis HTML pertama Anda sekarang</h2>
+  <p class="antar">Ubah kode di kiri, hasilnya langsung muncul. Tidak perlu memasang apa pun.</p>
+  <div class="editor">
+    <div>
+      <label for="sumber">Kode HTML</label>
+      <textarea id="sumber" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+      <button id="ulang" type="button">Kembalikan kode awal</button>
+    </div>
+    <div>
+      <p class="label">Hasil</p>
+      <iframe id="hasil" title="Hasil kode HTML" sandbox=""></iframe>
+    </div>
+  </div>
+  <h3>Tiga tantangan kecil</h3>
+  <ul class="tantangan">
+    <li>Tambahkan satu menu baru dengan menyalin baris <code>&lt;li&gt;</code>.</li>
+    <li>Ganti warna judul lewat <code>color</code> di dalam <code>&lt;style&gt;</code>.</li>
+    <li>Tambahkan paragraf alamat warung dengan <code>&lt;p&gt;</code> di bawah daftar.</li>
+  </ul>
+</section>
+</main>
+
+<footer class="band">
+  <p>Halaman ini dibuat dengan HTML, CSS, dan JavaScript biasa, tanpa framework. Setelah tahap JavaScript, coba baca kode sumbernya: Anda akan mengenali sebagian besar isinya.</p>
+  <p>Centang dan kode Anda disimpan di browser ini saja.</p>
+</footer>
+
+<script src="konten.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
